@@ -1023,10 +1023,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $phone = sanitizeInput($_POST['phone'] ?? '');
         
         if (!empty($phone) && !validatePhoneNumber($phone)) {
-            $message = "❌ Неверный формат номера телефона. Используйте формат: +37 (00) 000-00-0";
+            $message = "Неверный формат номера телефона. Используйте формат: +37 (00) 000-00-0";
         } else {
             $citizen_id = registerCitizen($name, $surname, $birthdate, $birthplace, $nationality, $residence, $phone);
-            $message = "✅ Гражданин успешно зарегистрирован с ID: $citizen_id";
+            $message = "Гражданин успешно зарегистрирован с ID: $citizen_id";
         }
         
     } elseif ($action === 'edit_citizen') {
@@ -1042,11 +1042,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         
         if (!empty($data['phone']) && !validatePhoneNumber($data['phone'])) {
-            $message = "❌ Неверный формат номера телефона. Используйте формат: +37 (00) 000-00-0";
+            $message = "Неверный формат номера телефона. Используйте формат: +37 (00) 000-00-0";
         } elseif (editCitizen($id, $data)) {
-            $message = "✅ Данные гражданина с ID $id успешно обновлены.";
+            $message = "Данные гражданина с ID $id успешно обновлены.";
         } else {
-            $message = "❌ Гражданин с ID $id не найден.";
+            $message = "Гражданин с ID $id не найден.";
         }
         
     } elseif ($action === 'add_work_experience') {
@@ -1061,9 +1061,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         $result = addWorkExperience($citizen_id, $work_data);
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'edit_work_experience') {
@@ -1079,9 +1079,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         $result = editWorkExperience($citizen_id, $work_id, $work_data);
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'delete_work_experience') {
@@ -1089,17 +1089,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $work_id = sanitizeInput($_POST['work_id']);
         $result = deleteWorkExperience($citizen_id, $work_id);
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'delete_citizen') {
         $id = sanitizeInput($_POST['citizen_id']);
         if (deleteCitizen($id)) {
-            $message = "✅ Гражданин с ID $id успешно удалён.";
+            $message = "Гражданин с ID $id успешно удалён.";
         } else {
-            $message = "❌ Гражданин с ID $id не найден.";
+            $message = "Гражданин с ID $id не найден.";
         }
         
     } elseif ($action === 'register_marriage') {
@@ -1112,9 +1112,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = registerMarriage($citizen1_id, $citizen2_id, $marriage_date, $marriage_place, $marriage_type);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'] . " (ID брака: {$result['marriage_id']})";
+            $message = "" . $result['message'] . " (ID брака: {$result['marriage_id']})";
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'register_divorce') {
@@ -1125,9 +1125,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = registerDivorce($marriage_id, $divorce_date, $divorce_reason);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'create_award') {
@@ -1139,9 +1139,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = createAward($name, $description, $type, $icon_file);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'] . " (ID: {$result['award_id']})";
+            $message = "" . $result['message'] . " (ID: {$result['award_id']})";
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'edit_award') {
@@ -1156,9 +1156,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = editAward($award_id, $data, $icon_file);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'delete_award') {
@@ -1166,9 +1166,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = deleteAward($award_id);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'award_citizen') {
@@ -1181,9 +1181,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = awardCitizen($citizen_id, $award_id, $date, $reason, $document_number);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
         
     } elseif ($action === 'revoke_award') {
@@ -1193,9 +1193,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $result = revokeAward($citizen_id, $award_id);
         
         if ($result['success']) {
-            $message = "✅ " . $result['message'];
+            $message = "" . $result['message'];
         } else {
-            $message = "❌ " . $result['message'];
+            $message = "" . $result['message'];
         }
     }
 }
@@ -1219,6 +1219,20 @@ $awards_stats = getAwardsStats();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
+        /* Inline SVG icons (Feather-style) */
+        .ico {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            flex-shrink: 0;
+            opacity: 0.9;
+        }
+        h1 .ico, h2 .ico, h3 .ico { opacity: 0.75; margin-right: 4px; }
+        button .ico, a .ico { opacity: 0.85; }
+        .stat-icon .ico { width: 32px; height: 32px; }
+        .logo-icon .ico { width: 22px; height: 22px; }
+
         * {
             margin: 0;
             padding: 0;
@@ -2330,12 +2344,12 @@ $awards_stats = getAwardsStats();
             </div>
             <div class="header-actions">
                 <a href="?action=start" class="header-link">Главная</a>
-                <a href="?action=register" class="header-link">➕ Гражданин</a>
-                <a href="?action=add_work_experience_form" class="header-link">💼 Опыт работы</a>
-                <a href="?action=marriage_register" class="header-link">💍 Брак</a>
-                <a href="?action=awards" class="header-link">🏅 Награды</a>
-                <a href="?action=search_citizen" class="header-link">🔍 Поиск</a>
-                <a href="?action=list_citizens" class="header-link">📋 Список</a>
+                <a href="?action=register" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Гражданин</a>
+                <a href="?action=add_work_experience_form" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Опыт работы</a>
+                <a href="?action=marriage_register" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Брак</a>
+                <a href="?action=awards" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Награды</a>
+                <a href="?action=search_citizen" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg> Поиск</a>
+                <a href="?action=list_citizens" class="header-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Список</a>
             </div>
         </div>
     </div>
@@ -2347,10 +2361,10 @@ $awards_stats = getAwardsStats();
                     <h1>Система регистрации граждан</h1>
                     <p>Единый портал управления данными Королевства Нэц</p>
                     <div class="hero-buttons">
-                        <a href="?action=register" class="btn btn-primary">➕ Регистрация гражданина</a>
-                        <a href="?action=add_work_experience_form" class="btn btn-work">💼 Добавить опыт работы</a>
-                        <a href="?action=marriage_register" class="btn btn-romance">💍 Регистрация брака</a>
-                        <a href="?action=awards" class="btn btn-award">🏅 Управление наградами</a>
+                        <a href="?action=register" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Регистрация гражданина</a>
+                        <a href="?action=add_work_experience_form" class="btn btn-work"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Добавить опыт работы</a>
+                        <a href="?action=marriage_register" class="btn btn-romance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Регистрация брака</a>
+                        <a href="?action=awards" class="btn btn-award"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Управление наградами</a>
                     </div>
                 </div>
                 <div class="hero-stats">
@@ -2361,12 +2375,12 @@ $awards_stats = getAwardsStats();
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">👤</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
                     <div class="stat-value"><?php echo $stats['citizens']; ?></div>
                     <div class="stat-label">Граждане</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">💼</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg></div>
                     <div class="stat-value"><?php echo $work_stats['total_jobs']; ?></div>
                     <div class="stat-label">Всего мест работы</div>
                     <div style="font-size: 12px; color: #64748b;">
@@ -2374,7 +2388,7 @@ $awards_stats = getAwardsStats();
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">💍</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg></div>
                     <div class="stat-value"><?php echo $marriage_stats['total']; ?></div>
                     <div class="stat-label">Всего браков</div>
                     <div style="font-size: 12px; color: #64748b;">
@@ -2382,7 +2396,7 @@ $awards_stats = getAwardsStats();
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏅</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg></div>
                     <div class="stat-value"><?php echo $awards_stats['total_awards']; ?></div>
                     <div class="stat-label">Всего награждений</div>
                     <div style="font-size: 12px; color: #64748b;">
@@ -2390,22 +2404,22 @@ $awards_stats = getAwardsStats();
                     </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏢</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg></div>
                     <div class="stat-value"><?php echo $stats['legal_entities']; ?></div>
                     <div class="stat-label">Юридические лица</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏠</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                     <div class="stat-value"><?php echo $stats['properties']; ?></div>
                     <div class="stat-label">Объекты недвижимости</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏘️</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg></div>
                     <div class="stat-value"><?php echo $stats['settlements']; ?></div>
                     <div class="stat-label">Населённые пункты</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🏦</div>
+                    <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="M3 12h18"/><path d="M4 12 12 5l8 7"/><path d="M12 3v2"/></svg></div>
                     <?php
                     $banking_cards_count = 0;
                     $banking_accounts_count = 0;
@@ -2418,17 +2432,16 @@ $awards_stats = getAwardsStats();
                     ?>
                     <div class="stat-value"><?php echo $banking_accounts_count; ?></div>
                     <div class="stat-label">Банковских счетов</div>
-                    <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
-                        💳 <?php echo $banking_cards_count; ?> карт
+                    <div style="font-size: 12px; color: #64748b; margin-top: 4px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> <?php echo $banking_cards_count; ?> карт
                     </div>
                 </div>
             </div>
 
-            <div class="section-title">📦 Модули системы</div>
+            <div class="section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg> Модули системы</div>
             <div class="modules-grid">
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">👥</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.8a5.5 5.5 0 0 1 3 5v1.2"/></svg></div>
                         <div class="module-title">CRS Core</div>
                     </div>
                     <div class="module-body">
@@ -2450,7 +2463,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏛️</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg></div>
                         <div class="module-title">Legal Entities</div>
                     </div>
                     <div class="module-body">
@@ -2471,7 +2484,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏠</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                         <div class="module-title">Properties</div>
                     </div>
                     <div class="module-body">
@@ -2492,7 +2505,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏘️</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg></div>
                         <div class="module-title">Settlements</div>
                     </div>
                     <div class="module-body">
@@ -2513,7 +2526,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏘️</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg></div>
                         <div class="module-title">CRS Rent</div>
                     </div>
                     <div class="module-body">
@@ -2522,7 +2535,7 @@ $awards_stats = getAwardsStats();
                         </div>
                         <div class="module-stats">
                             <div class="module-stat">
-                                <div class="module-stat-value">⚡</div>
+                                <div class="module-stat-value"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
                                 <div class="module-stat-label">Активный</div>
                             </div>
                         </div>
@@ -2534,7 +2547,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏗️</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg></div>
                         <div class="module-title">Register Housing</div>
                     </div>
                     <div class="module-body">
@@ -2549,7 +2562,7 @@ $awards_stats = getAwardsStats();
 
                 <div class="module-card">
                     <div class="module-header">
-                        <div class="module-icon">🏦</div>
+                        <div class="module-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="M3 12h18"/><path d="M4 12 12 5l8 7"/><path d="M12 3v2"/></svg></div>
                         <div class="module-title">CRS Banking</div>
                     </div>
                     <div class="module-body">
@@ -2600,7 +2613,7 @@ $awards_stats = getAwardsStats();
                 </div>
             </div>
 
-            <div class="section-title">📌 Последние записи граждан</div>
+            <div class="section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10z"/><path d="M12 13.5V21"/></svg> Последние записи граждан</div>
             <div class="list-container">
                 <div class="list-header">Недавно зарегистрированные граждане</div>
                 <?php 
@@ -2612,18 +2625,18 @@ $awards_stats = getAwardsStats();
                         <div class="item-title"><?php echo $citizen['name'] . ' ' . $citizen['surname']; ?></div>
                         <div class="item-meta">
                             <span>ID: <?php echo $citizen['id']; ?></span>
-                            <span>📍 <?php echo $citizen['residence']; ?></span>
+                            <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $citizen['residence']; ?></span>
                             <?php if (!empty($citizen['phone'])): ?>
                                 <span><?php echo $citizen['phone']; ?></span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['work_experience'])): ?>
-                                <span class="badge badge-work">💼 <?php echo count($citizen['work_experience']); ?> мест работы</span>
+                                <span class="badge badge-work"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> <?php echo count($citizen['work_experience']); ?> мест работы</span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['current_marriage'])): ?>
-                                <span class="badge badge-romance">💍 В браке</span>
+                                <span class="badge badge-romance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> В браке</span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['awards'])): ?>
-                                <span class="badge badge-award">🏅 <?php echo count($citizen['awards']); ?> наград</span>
+                                <span class="badge badge-award"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> <?php echo count($citizen['awards']); ?> наград</span>
                                 <span class="mini-award-icons">
                                     <?php 
                                     $display_count = min(3, count($citizen['awards']));
@@ -2636,10 +2649,10 @@ $awards_stats = getAwardsStats();
                                             <img src="<?php echo $award_info['icon']; ?>" alt="<?php echo $award['award_name']; ?>">
                                         <?php else: ?>
                                             <?php 
-                                            $type_icon = '🏅';
-                                            if (($award['award_type'] ?? '') === 'order') $type_icon = '🎖️';
-                                            else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '📜';
-                                            else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '📄';
+                                            $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>';
+                                            if (($award['award_type'] ?? '') === 'order') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>';
+                                            else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2h1z" transform="translate(1 0)"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>';
+                                            else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>';
                                             echo $type_icon;
                                             ?>
                                         <?php endif; ?>
@@ -2654,8 +2667,8 @@ $awards_stats = getAwardsStats();
                     </div>
                     <div class="item-actions">
                         <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline btn-sm">Подробнее</a>
-                        <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm">💼 +Стаж</a>
-                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm">🏅 +Награда</a>
+                        <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> +Стаж</a>
+                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> +Награда</a>
                     </div>
                 </div>
                 <?php endforeach; ?>
@@ -2663,23 +2676,23 @@ $awards_stats = getAwardsStats();
 
         <?php elseif ($action === 'awards'): ?>
             <div class="form-container">
-                <div class="form-title">🏅 Управление наградами</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Управление наградами</div>
                 
                 <div class="stats-grid" style="margin-bottom: 32px;">
                     <div class="stat-card">
-                        <div class="stat-icon">🏅</div>
+                        <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg></div>
                         <div class="stat-value"><?php echo $awards_stats['total_awards']; ?></div>
                         <div class="stat-label">Всего награждений</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">📋</div>
+                        <div class="stat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg></div>
                         <div class="stat-value"><?php echo $awards_stats['total_types']; ?></div>
                         <div class="stat-label">Типов наград</div>
                     </div>
                     <?php foreach ($awards_stats['by_type'] as $type => $count): ?>
                     <div class="stat-card">
                         <div class="stat-icon"><?php 
-                            echo $type === 'medal' ? '🏅' : ($type === 'order' ? '🎖️' : '⭐'); 
+                            echo $type === 'medal' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>' : ($type === 'order' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>'); 
                         ?></div>
                         <div class="stat-value"><?php echo $count; ?></div>
                         <div class="stat-label"><?php 
@@ -2690,7 +2703,7 @@ $awards_stats = getAwardsStats();
                 </div>
 
                 <div style="margin-bottom: 40px;">
-                    <h3 style="margin-bottom: 20px;">➕ Создание новой награды</h3>
+                    <h3 style="margin-bottom: 20px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Создание новой награды</h3>
                     <form action="?action=create_award" method="post" enctype="multipart/form-data" style="background: #f8fafc; padding: 24px; border-radius: 16px;">
                         <div class="form-group">
                             <label class="form-label">Название награды *</label>
@@ -2719,11 +2732,11 @@ $awards_stats = getAwardsStats();
                             <small style="color: #64748b;">Рекомендуемый размер: 64x64 пикселя</small>
                         </div>
                         
-                        <button type="submit" class="btn-award-submit">🏅 Создать награду</button>
+                        <button type="submit" class="btn-award-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Создать награду</button>
                     </form>
                 </div>
 
-                <h3 style="margin-bottom: 20px;">📋 Существующие награды</h3>
+                <h3 style="margin-bottom: 20px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Существующие награды</h3>
                 <div class="awards-grid">
                     <?php foreach ($awards as $award): ?>
                     <div class="award-card">
@@ -2732,8 +2745,8 @@ $awards_stats = getAwardsStats();
                                 <img src="<?php echo $award['icon']; ?>" alt="<?php echo $award['name']; ?>">
                             <?php else: ?>
                                 <?php 
-                                echo $award['type'] === 'medal' ? '🏅' : 
-                                     ($award['type'] === 'order' ? '🎖️' : '⭐'); 
+                                echo $award['type'] === 'medal' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>' : 
+                                     ($award['type'] === 'order' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>'); 
                                 ?>
                             <?php endif; ?>
                         </div>
@@ -2742,15 +2755,15 @@ $awards_stats = getAwardsStats();
                             <div class="award-type"><?php echo $award['type']; ?></div>
                             <div class="award-desc"><?php echo $award['description']; ?></div>
                             <div class="award-stats">
-                                <span>🎖️ Вручена: <?php echo $award['total_awarded']; ?> раз</span>
-                                <span>📅 <?php echo date('d.m.Y', strtotime($award['created_at'])); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg> Вручена: <?php echo $award['total_awarded']; ?> раз</span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg> <?php echo date('d.m.Y', strtotime($award['created_at'])); ?></span>
                             </div>
                         </div>
                         <div style="display: flex; gap: 4px; flex-direction: column;">
-                            <a href="?action=edit_award_form&award_id=<?php echo $award['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
+                            <a href="?action=edit_award_form&award_id=<?php echo $award['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
                             <form action="?action=delete_award" method="post" onsubmit="return confirm('Удалить награду? Это действие нельзя отменить.')">
                                 <input type="hidden" name="award_id" value="<?php echo $award['id']; ?>">
-                                <button type="submit" class="btn btn-outline btn-sm">🗑️</button>
+                                <button type="submit" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                             </form>
                         </div>
                     </div>
@@ -2758,19 +2771,19 @@ $awards_stats = getAwardsStats();
                 </div>
 
                 <?php if (!empty($awards_stats['recent_awards'])): ?>
-                <h3 style="margin: 40px 0 20px;">🆕 Последние награждения</h3>
+                <h3 style="margin: 40px 0 20px;"> Последние награждения</h3>
                 <div class="list-container">
                     <?php foreach ($awards_stats['recent_awards'] as $award): ?>
                     <div class="list-item">
                         <div class="item-info">
                             <div class="item-title">
                                 <?php echo $award['award_name']; ?>
-                                <span class="badge badge-award">🏅</span>
+                                <span class="badge badge-award"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg></span>
                             </div>
                             <div class="item-meta">
-                                <span>📅 <?php echo date('d.m.Y', strtotime($award['date'])); ?></span>
-                                <span>📝 <?php echo $award['reason']; ?></span>
-                                <span>📄 <?php echo $award['document_number']; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg> <?php echo date('d.m.Y', strtotime($award['date'])); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> <?php echo $award['reason']; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg> <?php echo $award['document_number']; ?></span>
                             </div>
                         </div>
                     </div>
@@ -2785,7 +2798,7 @@ $awards_stats = getAwardsStats();
             if ($award): 
             ?>
             <div class="form-container">
-                <div class="form-title">✏️ Редактирование награды</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактирование награды</div>
                 <form action="?action=edit_award" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="award_id" value="<?php echo $award['id']; ?>">
                     
@@ -2821,12 +2834,12 @@ $awards_stats = getAwardsStats();
                         <small style="color: #64748b;">Оставьте пустым, чтобы оставить текущую иконку</small>
                     </div>
                     
-                    <button type="submit" class="btn-award-submit">💾 Сохранить изменения</button>
-                    <a href="?action=awards" class="btn btn-outline" style="margin-left: 12px;">↩️ Отмена</a>
+                    <button type="submit" class="btn-award-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="7" y="3" width="8" height="6" rx="1"/><rect x="7" y="13" width="10" height="8"/></svg> Сохранить изменения</button>
+                    <a href="?action=awards" class="btn btn-outline" style="margin-left: 12px;">↩ Отмена</a>
                 </form>
             </div>
             <?php else: ?>
-                <div class="alert alert-danger">❌ Награда не найдена</div>
+                <div class="alert alert-danger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Награда не найдена</div>
             <?php endif; ?>
 
         <?php elseif ($action === 'award_citizen_form' && isset($_GET['citizen_id'])): ?>
@@ -2835,7 +2848,7 @@ $awards_stats = getAwardsStats();
             if ($citizen): 
             ?>
             <div class="form-container">
-                <div class="form-title">🏅 Награждение гражданина</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Награждение гражданина</div>
                 <div style="background: #f8fafc; padding: 16px; border-radius: 12px; margin-bottom: 24px;">
                     <strong>Гражданин:</strong> <?php echo $citizen['name'] . ' ' . $citizen['surname']; ?> (ID: <?php echo $citizen['id']; ?>)
                 </div>
@@ -2872,17 +2885,17 @@ $awards_stats = getAwardsStats();
                                placeholder="Например: Указ №123 от 01.01.2025">
                     </div>
                     
-                    <button type="submit" class="btn-award-submit">🏅 Наградить</button>
-                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline" style="margin-left: 12px;">↩️ Отмена</a>
+                    <button type="submit" class="btn-award-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Наградить</button>
+                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline" style="margin-left: 12px;">↩ Отмена</a>
                 </form>
             </div>
             <?php else: ?>
-                <div class="alert alert-danger">❌ Гражданин не найден</div>
+                <div class="alert alert-danger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Гражданин не найден</div>
             <?php endif; ?>
 
         <?php elseif ($action === 'add_work_experience_form'): ?>
             <div class="form-container">
-                <div class="form-title">💼 Добавление опыта работы</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Добавление опыта работы</div>
                 <form action="?action=add_work_experience" method="post">
                     <div class="form-group">
                         <label class="form-label">Гражданин</label>
@@ -2938,7 +2951,7 @@ $awards_stats = getAwardsStats();
                                   placeholder="Краткое описание должностных обязанностей..."></textarea>
                     </div>
                     
-                    <button type="submit" class="btn-work-submit">💼 Добавить опыт работы</button>
+                    <button type="submit" class="btn-work-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Добавить опыт работы</button>
                 </form>
             </div>
 
@@ -2951,7 +2964,7 @@ $awards_stats = getAwardsStats();
             if ($work && $citizen):
             ?>
             <div class="form-container">
-                <div class="form-title">✏️ Редактирование опыта работы</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактирование опыта работы</div>
                 <div style="background: #f8fafc; padding: 16px; border-radius: 12px; margin-bottom: 24px;">
                     <strong>Гражданин:</strong> <?php echo $citizen['name'] . ' ' . $citizen['surname']; ?> (ID: <?php echo $citizen_id; ?>)
                 </div>
@@ -2998,12 +3011,12 @@ $awards_stats = getAwardsStats();
                         <textarea name="description" class="form-control" rows="3"><?php echo $work['description'] ?? ''; ?></textarea>
                     </div>
                     
-                    <button type="submit" class="btn-submit">💾 Сохранить изменения</button>
-                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen_id; ?>" class="btn btn-outline" style="margin-left: 12px;">↩️ Отмена</a>
+                    <button type="submit" class="btn-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="7" y="3" width="8" height="6" rx="1"/><rect x="7" y="13" width="10" height="8"/></svg> Сохранить изменения</button>
+                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen_id; ?>" class="btn btn-outline" style="margin-left: 12px;">↩ Отмена</a>
                 </form>
             </div>
             <?php else: ?>
-                <div class="alert alert-danger">❌ Запись не найдена</div>
+                <div class="alert alert-danger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Запись не найдена</div>
             <?php endif; ?>
 
         <?php elseif ($action === 'view_citizen' && isset($_GET['citizen_id'])): ?>
@@ -3018,7 +3031,7 @@ $awards_stats = getAwardsStats();
                 <?php if (!empty($stats['active_marriage'])): ?>
                 <div style="background: #fff0f5; padding: 20px; border-radius: 16px; margin-bottom: 24px; border: 2px solid #ffb6c1;">
                     <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-                        <span style="font-size: 32px;">💍</span>
+                        <span style="font-size: 32px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg></span>
                         <div style="flex: 1;">
                             <strong style="font-size: 18px; color: #b81b5b;">Состоит в браке</strong>
                             <div style="color: #666;">
@@ -3046,7 +3059,7 @@ $awards_stats = getAwardsStats();
                 <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 20px; border-radius: 16px; margin-bottom: 24px; border: 2px solid #fbbf24;">
                     <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 28px;">🏅</span>
+                            <span style="font-size: 28px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg></span>
                             <strong style="color: #92400e; font-size: 18px;">Награды и поощрения:</strong>
                             <span class="badge badge-award"><?php echo count($citizen['awards']); ?></span>
                         </div>
@@ -3061,10 +3074,10 @@ $awards_stats = getAwardsStats();
                                         <img src="<?php echo $award_info['icon']; ?>" alt="<?php echo $award['award_name']; ?>">
                                     <?php else: ?>
                                         <?php 
-                                        $type_icon = '🏅';
-                                        if (($award['award_type'] ?? '') === 'order') $type_icon = '🎖️';
-                                        else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '📜';
-                                        else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '📄';
+                                        $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>';
+                                        if (($award['award_type'] ?? '') === 'order') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>';
+                                        else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2h1z" transform="translate(1 0)"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>';
+                                        else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>';
                                         echo $type_icon;
                                         ?>
                                     <?php endif; ?>
@@ -3072,18 +3085,18 @@ $awards_stats = getAwardsStats();
                                 
                                 <div class="award-tooltip">
                                     <div class="tooltip-title"><?php echo $award['award_name']; ?></div>
-                                    <div class="tooltip-date">📅 <?php echo date('d.m.Y', strtotime($award['date'])); ?></div>
+                                    <div class="tooltip-date"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg> <?php echo date('d.m.Y', strtotime($award['date'])); ?></div>
                                     <?php if (!empty($award['reason'])): ?>
                                     <div class="tooltip-reason"><?php echo $award['reason']; ?></div>
                                     <?php endif; ?>
                                     <?php if (!empty($award['document_number'])): ?>
-                                    <div style="font-size: 10px; opacity: 0.7; margin-top: 4px;">📄 <?php echo $award['document_number']; ?></div>
+                                    <div style="font-size: 10px; opacity: 0.7; margin-top: 4px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg> <?php echo $award['document_number']; ?></div>
                                     <?php endif; ?>
                                 </div>
                             </div>
                             <?php endforeach; ?>
                             
-                            <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="award-add-button" title="Добавить награду">➕</a>
+                            <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="award-add-button" title="Добавить награду"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></a>
                         </div>
                     </div>
                 </div>
@@ -3091,11 +3104,10 @@ $awards_stats = getAwardsStats();
                 <div style="background: #f8fafc; padding: 16px 20px; border-radius: 16px; margin-bottom: 24px; border: 1px dashed #cbd5e1;">
                     <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 20px; opacity: 0.5;">🏅</span>
+                            <span style="font-size: 20px; opacity: 0.5;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg></span>
                             <span style="color: #64748b;">Нет наград</span>
                         </div>
-                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm" style="background: #fbbf24; color: #1e293b; padding: 6px 12px; border-radius: 20px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-                            ➕ Добавить награду
+                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm" style="background: #fbbf24; color: #1e293b; padding: 6px 12px; border-radius: 20px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Добавить награду
                         </a>
                     </div>
                 </div>
@@ -3103,18 +3115,18 @@ $awards_stats = getAwardsStats();
                 
                 <div class="summary-grid">
                     <div class="summary-card">
-                        <div class="summary-title">👤 Личные данные</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Личные данные</div>
                         <div class="summary-value"><?php echo $citizen['name'] . ' ' . $citizen['surname']; ?></div>
-                        <div class="summary-sub">📍 <?php echo $citizen['residence']; ?></div>
+                        <div class="summary-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $citizen['residence']; ?></div>
                         <?php if (!empty($citizen['current_marriage'])): ?>
-                            <div class="summary-sub badge-romance" style="margin-top: 4px;">💍 В браке</div>
+                            <div class="summary-sub badge-romance" style="margin-top: 4px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> В браке</div>
                         <?php else: ?>
-                            <div class="summary-sub" style="margin-top: 4px;">👤 Не в браке</div>
+                            <div class="summary-sub" style="margin-top: 4px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Не в браке</div>
                         <?php endif; ?>
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">💼 Трудовой стаж</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Трудовой стаж</div>
                         <div class="summary-value"><?php echo $stats['work_stats']['years']; ?> г. <?php echo $stats['work_stats']['months']; ?> мес.</div>
                         <div class="summary-sub">
                             <?php echo $stats['work_stats']['jobs_count']; ?> мест работы · 
@@ -3123,7 +3135,7 @@ $awards_stats = getAwardsStats();
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">💍 Браки</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Браки</div>
                         <div class="summary-value"><?php echo $stats['marriage_count']; ?></div>
                         <div class="summary-sub">
                             <?php if (!empty($stats['active_marriage'])): ?>
@@ -3135,7 +3147,7 @@ $awards_stats = getAwardsStats();
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">🏅 Награды</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Награды</div>
                         <div class="summary-value">
                             <?php echo $stats['awards_count']; ?>
                             <?php if (!empty($citizen['awards'])): ?>
@@ -3148,8 +3160,8 @@ $awards_stats = getAwardsStats();
                                         if (($a['award_type'] ?? '') === 'order') $orders++;
                                     }
                                     $parts = [];
-                                    if ($medals > 0) $parts[] = "🏅$medals";
-                                    if ($orders > 0) $parts[] = "🎖️$orders";
+                                    if ($medals > 0) $parts[] = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>$medals";
+                                    if ($orders > 0) $parts[] = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>$orders";
                                     echo implode(' · ', $parts);
                                     ?>
                                 </span>
@@ -3168,25 +3180,25 @@ $awards_stats = getAwardsStats();
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">🏢 Юридические лица</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Юридические лица</div>
                         <div class="summary-value"><?php echo count($stats['legal_entities']); ?></div>
                         <div class="summary-sub">Капитал: <?php echo number_format($stats['total_legal_entities_capital'], 0, '', ' '); ?> чякө</div>
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">🏠 Недвижимость</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg> Недвижимость</div>
                         <div class="summary-value"><?php echo count($stats['properties']); ?></div>
                         <div class="summary-sub">Стоимость: <?php echo number_format($stats['total_properties_value'], 0, '', ' '); ?> чякө</div>
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">🏘️ Аренда</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg> Аренда</div>
                         <div class="summary-value"><?php echo count($stats['rented_housing']); ?></div>
                         <div class="summary-sub">объектов в аренде</div>
                     </div>
                     
                     <div class="summary-card">
-                        <div class="summary-title">🏦 Банковские счета</div>
+                        <div class="summary-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="M3 12h18"/><path d="M4 12 12 5l8 7"/><path d="M12 3v2"/></svg> Банковские счета</div>
                         <div class="summary-value"><?php 
                             $bank_count = 0;
                             if (file_exists('banking/accounts')) {
@@ -3220,15 +3232,15 @@ $awards_stats = getAwardsStats();
                             </tr>
                         </table>
                         <div style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
-                            <a href="?action=edit_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-primary btn-sm">✏️ Редактировать</a>
-                            <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm">💼 Добавить стаж</a>
-                            <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm">🏅 Наградить</a>
+                            <a href="?action=edit_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-primary btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактировать</a>
+                            <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Добавить стаж</a>
+                            <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> Наградить</a>
                             <?php if (empty($citizen['current_marriage'])): ?>
-                            <a href="?action=marriage_register&citizen1=<?php echo $citizen['id']; ?>" class="btn btn-romance btn-sm">💍 Вступить в брак</a>
+                            <a href="?action=marriage_register&citizen1=<?php echo $citizen['id']; ?>" class="btn btn-romance btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Вступить в брак</a>
                             <?php endif; ?>
                             <form action="?action=delete_citizen" method="post" style="display: inline;">
                                 <input type="hidden" name="citizen_id" value="<?php echo $citizen['id']; ?>">
-                                <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Удалить гражданина? Все связанные данные будут потеряны.')">🗑️ Удалить</button>
+                                <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Удалить гражданина? Все связанные данные будут потеряны.')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Удалить</button>
                             </form>
                         </div>
                     </div>
@@ -3256,8 +3268,7 @@ $awards_stats = getAwardsStats();
                 </div>
 
                 <?php if (!empty($stats['work_experience'])): ?>
-                <h3 style="margin: 32px 0 16px; color: #1a4d8c;">
-                    💼 Трудовой стаж 
+                <h3 style="margin: 32px 0 16px; color: #1a4d8c;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> Трудовой стаж 
                     <span class="badge badge-work" style="margin-left: 12px;">
                         Всего: <?php echo $stats['work_stats']['years']; ?> лет <?php echo $stats['work_stats']['months']; ?> месяцев
                     </span>
@@ -3303,19 +3314,19 @@ $awards_stats = getAwardsStats();
                                 <?php endif; ?>
                             </div>
                             <div class="item-meta">
-                                <span>📅 <?php echo date('d.m.Y', strtotime($work['start_date'])); ?> – 
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg> <?php echo date('d.m.Y', strtotime($work['start_date'])); ?> – 
                                     <?php echo $is_current ? 'настоящее время' : date('d.m.Y', strtotime($work['end_date'])); ?></span>
                                 <?php if (!empty($work['description'])): ?>
-                                    <span>📝 <?php echo $work['description']; ?></span>
+                                    <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> <?php echo $work['description']; ?></span>
                                 <?php endif; ?>
                             </div>
                         </div>
                         <div class="item-actions">
-                            <a href="?action=edit_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>&work_id=<?php echo $work['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
+                            <a href="?action=edit_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>&work_id=<?php echo $work['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
                             <form action="?action=delete_work_experience" method="post" style="display:inline;">
                                 <input type="hidden" name="citizen_id" value="<?php echo $citizen['id']; ?>">
                                 <input type="hidden" name="work_id" value="<?php echo $work['id']; ?>">
-                                <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Удалить запись о работе?')">🗑️</button>
+                                <button type="submit" class="btn btn-outline btn-sm" onclick="return confirm('Удалить запись о работе?')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                             </form>
                         </div>
                     </div>
@@ -3323,15 +3334,15 @@ $awards_stats = getAwardsStats();
                 </div>
                 <?php else: ?>
                 <div style="text-align: center; padding: 40px; background: #f8fafc; border-radius: 16px; margin: 20px 0;">
-                    <div style="font-size: 48px; margin-bottom: 16px;">💼</div>
+                    <div style="margin-bottom: 16px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg></div>
                     <h3 style="margin-bottom: 8px;">Нет записей о трудовом стаже</h3>
                     <p style="color: #64748b; margin-bottom: 20px;">Добавьте информацию о местах работы гражданина</p>
-                    <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work">➕ Добавить опыт работы</a>
+                    <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Добавить опыт работы</a>
                 </div>
                 <?php endif; ?>
 
                 <?php if (!empty($stats['marriages'])): ?>
-                <h3 style="margin: 32px 0 16px; color: #1a4d8c;">💍 История браков</h3>
+                <h3 style="margin: 32px 0 16px; color: #1a4d8c;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> История браков</h3>
                 <div class="list-container">
                     <?php foreach ($stats['marriages'] as $marriage): 
                         $is_active = ($marriage['status'] === 'active');
@@ -3348,8 +3359,8 @@ $awards_stats = getAwardsStats();
                                 <?php endif; ?>
                             </div>
                             <div class="item-meta">
-                                <span>💍 <?php echo date('d.m.Y', strtotime($marriage['marriage_date'])); ?></span>
-                                <span>📍 <?php echo $marriage['marriage_place']; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> <?php echo date('d.m.Y', strtotime($marriage['marriage_date'])); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $marriage['marriage_place']; ?></span>
                                 <?php if ($marriage['status'] === 'divorced'): ?>
                                     <span class="badge badge-divorce">Развод: <?php echo date('d.m.Y', strtotime($marriage['divorce_date'])); ?></span>
                                 <?php endif; ?>
@@ -3391,8 +3402,8 @@ $awards_stats = getAwardsStats();
                         <div class="item-info">
                             <div class="item-title"><?php echo $property['name'] ?? 'Без названия'; ?></div>
                             <div class="item-meta">
-                                <span>📍 <?php echo $property['address'] ?? 'Адрес не указан'; ?></span>
-                                <span>💰 <?php echo number_format($property['total_cost'] ?? 0, 0, '', ' '); ?> чякө</span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $property['address'] ?? 'Адрес не указан'; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.7-.9-1.6-1.3-2.6-1.3-1.6 0-2.7.9-2.7 2.1 0 2.9 5.8 1.5 5.8 4.6 0 1.4-1.3 2.4-3.1 2.4-1.2 0-2.3-.5-3-1.5"/><path d="M12 5.5v13"/></svg> <?php echo number_format($property['total_cost'] ?? 0, 0, '', ' '); ?> чякө</span>
                             </div>
                         </div>
                         <div class="item-actions">
@@ -3414,15 +3425,15 @@ $awards_stats = getAwardsStats();
                     }
                     if (!empty($banking_accounts)):
                 ?>
-                <h3 style="margin: 32px 0 16px; color: #1a4d8c;">🏦 Банковские счета</h3>
+                <h3 style="margin: 32px 0 16px; color: #1a4d8c;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="M3 12h18"/><path d="M4 12 12 5l8 7"/><path d="M12 3v2"/></svg> Банковские счета</h3>
                 <div class="list-container">
                     <?php foreach ($banking_accounts as $account): ?>
                     <div class="list-item">
                         <div class="item-info">
                             <div class="item-title">Счет <?php echo $account['account_number']; ?></div>
                             <div class="item-meta">
-                                <span>💰 <?php echo number_format($account['balance'], 0, '', ' '); ?> <?php echo $account['currency']; ?></span>
-                                <span>🏦 <?php echo $account['bank_name']; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.7-.9-1.6-1.3-2.6-1.3-1.6 0-2.7.9-2.7 2.1 0 2.9 5.8 1.5 5.8 4.6 0 1.4-1.3 2.4-3.1 2.4-1.2 0-2.3-.5-3-1.5"/><path d="M12 5.5v13"/></svg> <?php echo number_format($account['balance'], 0, '', ' '); ?> <?php echo $account['currency']; ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9"/><path d="M9.5 21v-9"/><path d="M14.5 21v-9"/><path d="M19 21v-9"/><path d="M3 12h18"/><path d="M4 12 12 5l8 7"/><path d="M12 3v2"/></svg> <?php echo $account['bank_name']; ?></span>
                                 <span class="badge <?php echo $account['status'] === 'active' ? 'badge-success' : 'badge-warning'; ?>">
                                     <?php echo $account['status']; ?>
                                 </span>
@@ -3440,12 +3451,12 @@ $awards_stats = getAwardsStats();
                 ?>
             </div>
             <?php else: ?>
-                <div class="alert alert-danger">❌ Гражданин не найден.</div>
+                <div class="alert alert-danger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Гражданин не найден.</div>
             <?php endif; ?>
 
         <?php elseif ($action === 'register'): ?>
             <div class="form-container">
-                <div class="form-title">➕ Регистрация нового гражданина</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Регистрация нового гражданина</div>
                 <form action="?action=register" method="post">
                     <div class="form-group">
                         <label class="form-label">Имя</label>
@@ -3485,7 +3496,7 @@ $awards_stats = getAwardsStats();
 
         <?php elseif ($action === 'marriage_register'): ?>
             <div class="form-container">
-                <div class="form-title">💍 Регистрация брачного союза</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Регистрация брачного союза</div>
                 <form action="?action=register_marriage" method="post">
                     <div class="form-group">
                         <label class="form-label">Первый супруг</label>
@@ -3535,12 +3546,12 @@ $awards_stats = getAwardsStats();
                         </select>
                     </div>
                     
-                    <button type="submit" class="btn-romance-submit">💍 Зарегистрировать брак</button>
+                    <button type="submit" class="btn-romance-submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Зарегистрировать брак</button>
                 </form>
             </div>
 
             <div class="form-container" style="margin-top: 20px;">
-                <div class="form-title">💔 Регистрация развода</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11.5z" transform="translate(0 -0.5)"/><path d="m13 6-3 5 4 2-3 5"/></svg> Регистрация развода</div>
                 <form action="?action=register_divorce" method="post">
                     <div class="form-group">
                         <label class="form-label">ID брака</label>
@@ -3561,7 +3572,7 @@ $awards_stats = getAwardsStats();
                                placeholder="Например: Взаимное согласие">
                     </div>
                     
-                    <button type="submit" class="btn-warning" style="padding: 14px 28px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">💔 Зарегистрировать развод</button>
+                    <button type="submit" class="btn-warning" style="padding: 14px 28px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11.5z" transform="translate(0 -0.5)"/><path d="m13 6-3 5 4 2-3 5"/></svg> Зарегистрировать развод</button>
                 </form>
             </div>
 
@@ -3573,18 +3584,18 @@ $awards_stats = getAwardsStats();
                 $citizen2 = viewCitizen($marriage['citizen2_id']);
             ?>
             <div class="form-container">
-                <div class="form-title">💍 Карточка брака · ID <?php echo $marriage['id']; ?></div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> Карточка брака · ID <?php echo $marriage['id']; ?></div>
                 
                 <?php if ($marriage['status'] === 'active'): ?>
                 <div class="marriage-banner">
-                    <div class="marriage-icon">💑</div>
-                    <div class="couple-names"><?php echo $marriage['citizen1_name']; ?> ❤️ <?php echo $marriage['citizen2_name']; ?></div>
-                    <div class="marriage-date">💍 <?php echo date('d.m.Y', strtotime($marriage['marriage_date'])); ?> · <?php echo $marriage['marriage_place']; ?></div>
+                    <div class="marriage-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="16.5" cy="9.5" r="3"/><path d="M2.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v1"/><path d="M15.5 16.5a5 5 0 0 1 6 4.5"/></svg></div>
+                    <div class="couple-names"><?php echo $marriage['citizen1_name']; ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11.5z" transform="translate(0 -0.5)"/></svg> <?php echo $marriage['citizen2_name']; ?></div>
+                    <div class="marriage-date"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg> <?php echo date('d.m.Y', strtotime($marriage['marriage_date'])); ?> · <?php echo $marriage['marriage_place']; ?></div>
                 </div>
                 <?php else: ?>
                 <div class="divorce-banner">
-                    <div class="marriage-icon">💔</div>
-                    <div class="couple-names" style="color: #b91c1c;"><?php echo $marriage['citizen1_name']; ?> ✗ <?php echo $marriage['citizen2_name']; ?></div>
+                    <div class="marriage-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11.5z" transform="translate(0 -0.5)"/><path d="m13 6-3 5 4 2-3 5"/></svg></div>
+                    <div class="couple-names" style="color: #b91c1c;"><?php echo $marriage['citizen1_name']; ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> <?php echo $marriage['citizen2_name']; ?></div>
                     <div class="marriage-date">Брак расторгнут: <?php echo date('d.m.Y', strtotime($marriage['divorce_date'])); ?></div>
                     <?php if (!empty($marriage['divorce_reason'])): ?>
                     <div style="margin-top: 8px; color: #666;">Причина: <?php echo $marriage['divorce_reason']; ?></div>
@@ -3594,7 +3605,7 @@ $awards_stats = getAwardsStats();
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0;">
                     <div style="background: #f8fafc; padding: 24px; border-radius: 16px; text-align: center;">
-                        <div style="font-size: 48px; margin-bottom: 8px;">👤</div>
+                        <div style="margin-bottom: 8px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
                         <div style="font-size: 20px; font-weight: 700;"><?php echo $marriage['citizen1_name']; ?></div>
                         <div style="color: #64748b; margin: 8px 0;">ID: <?php echo $marriage['citizen1_id']; ?></div>
                         <?php if ($citizen1): ?>
@@ -3603,7 +3614,7 @@ $awards_stats = getAwardsStats();
                     </div>
                     
                     <div style="background: #f8fafc; padding: 24px; border-radius: 16px; text-align: center;">
-                        <div style="font-size: 48px; margin-bottom: 8px;">👤</div>
+                        <div style="margin-bottom: 8px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
                         <div style="font-size: 20px; font-weight: 700;"><?php echo $marriage['citizen2_name']; ?></div>
                         <div style="color: #64748b; margin: 8px 0;">ID: <?php echo $marriage['citizen2_id']; ?></div>
                         <?php if ($citizen2): ?>
@@ -3641,24 +3652,23 @@ $awards_stats = getAwardsStats();
                         <input type="hidden" name="marriage_id" value="<?php echo $marriage['id']; ?>">
                         <input type="hidden" name="divorce_date" value="<?php echo date('Y-m-d'); ?>">
                         <button type="submit" class="btn-warning" style="padding: 12px 24px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;" 
-                                onclick="return confirm('Вы уверены, что хотите зарегистрировать развод?')">
-                            💔 Зарегистрировать развод
+                                onclick="return confirm('Вы уверены, что хотите зарегистрировать развод?')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11.5z" transform="translate(0 -0.5)"/><path d="m13 6-3 5 4 2-3 5"/></svg> Зарегистрировать развод
                         </button>
                     </form>
                     <?php endif; ?>
                 </div>
             </div>
             <?php else: ?>
-                <div class="alert alert-danger">❌ Брак не найден</div>
+                <div class="alert alert-danger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Брак не найден</div>
             <?php endif; ?>
 
         <?php elseif ($action === 'list_citizens'): ?>
-            <div class="section-title">📋 Список всех граждан</div>
+            <div class="section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Список всех граждан</div>
             <div class="list-container">
                 <div class="list-header">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span>Всего граждан: <?php echo count($citizens); ?></span>
-                        <a href="?action=register" class="btn btn-primary btn-sm">➕ Добавить</a>
+                        <a href="?action=register" class="btn btn-primary btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Добавить</a>
                     </div>
                 </div>
                 <?php foreach ($citizens as $citizen): ?>
@@ -3669,18 +3679,18 @@ $awards_stats = getAwardsStats();
                         </div>
                         <div class="item-meta">
                             <span>ID: <?php echo $citizen['id']; ?></span>
-                            <span>📍 <?php echo $citizen['residence']; ?></span>
+                            <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $citizen['residence']; ?></span>
                             <?php if (!empty($citizen['phone'])): ?>
                                 <span class="badge badge-info"><?php echo $citizen['phone']; ?></span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['work_experience'])): ?>
-                                <span class="badge badge-work">💼 <?php echo count($citizen['work_experience']); ?></span>
+                                <span class="badge badge-work"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> <?php echo count($citizen['work_experience']); ?></span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['current_marriage'])): ?>
-                                <span class="badge badge-romance">💍</span>
+                                <span class="badge badge-romance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg></span>
                             <?php endif; ?>
                             <?php if (!empty($citizen['awards'])): ?>
-                                <span class="badge badge-award">🏅 <?php echo count($citizen['awards']); ?></span>
+                                <span class="badge badge-award"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> <?php echo count($citizen['awards']); ?></span>
                                 <span class="mini-award-icons">
                                     <?php 
                                     $display_count = min(3, count($citizen['awards']));
@@ -3693,10 +3703,10 @@ $awards_stats = getAwardsStats();
                                             <img src="<?php echo $award_info['icon']; ?>" alt="<?php echo $award['award_name']; ?>">
                                         <?php else: ?>
                                             <?php 
-                                            $type_icon = '🏅';
-                                            if (($award['award_type'] ?? '') === 'order') $type_icon = '🎖️';
-                                            else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '📜';
-                                            else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '📄';
+                                            $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>';
+                                            if (($award['award_type'] ?? '') === 'order') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>';
+                                            else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2h1z" transform="translate(1 0)"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>';
+                                            else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>';
                                             echo $type_icon;
                                             ?>
                                         <?php endif; ?>
@@ -3711,9 +3721,9 @@ $awards_stats = getAwardsStats();
                     </div>
                     <div class="item-actions">
                         <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-primary btn-sm">Подробнее</a>
-                        <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm">💼 +Стаж</a>
-                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm">🏅 +Награда</a>
-                        <a href="?action=edit_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
+                        <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> +Стаж</a>
+                        <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> +Награда</a>
+                        <a href="?action=edit_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
                     </div>
                 </div>
                 <?php endforeach; ?>
@@ -3721,7 +3731,7 @@ $awards_stats = getAwardsStats();
 
         <?php elseif ($action === 'search_citizen'): ?>
             <div class="form-container">
-                <div class="form-title">🔍 Поиск граждан</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg> Поиск граждан</div>
                 <form action="" method="get">
                     <input type="hidden" name="action" value="search_citizen">
                     <div class="form-group">
@@ -3753,15 +3763,15 @@ $awards_stats = getAwardsStats();
                                 </div>
                                 <div class="item-meta">
                                     <span>ID: <?php echo $citizen['id']; ?></span>
-                                    <span>📍 <?php echo $citizen['residence']; ?></span>
+                                    <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo $citizen['residence']; ?></span>
                                     <?php if (!empty($citizen['phone'])): ?>
                                         <span class="badge badge-info"><?php echo $citizen['phone']; ?></span>
                                     <?php endif; ?>
                                     <?php if (!empty($citizen['current_marriage'])): ?>
-                                        <span class="badge badge-romance">💍</span>
+                                        <span class="badge badge-romance"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 5.5 12 3l3 2.5L12 8.5z"/></svg></span>
                                     <?php endif; ?>
                                     <?php if (!empty($citizen['awards'])): ?>
-                                        <span class="badge badge-award">🏅 <?php echo count($citizen['awards']); ?></span>
+                                        <span class="badge badge-award"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> <?php echo count($citizen['awards']); ?></span>
                                         <span class="mini-award-icons">
                                             <?php 
                                             $display_count = min(3, count($citizen['awards']));
@@ -3774,10 +3784,10 @@ $awards_stats = getAwardsStats();
                                                     <img src="<?php echo $award_info['icon']; ?>" alt="<?php echo $award['award_name']; ?>">
                                                 <?php else: ?>
                                                     <?php 
-                                                    $type_icon = '🏅';
-                                                    if (($award['award_type'] ?? '') === 'order') $type_icon = '🎖️';
-                                                    else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '📜';
-                                                    else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '📄';
+                                                    $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg>';
+                                                    if (($award['award_type'] ?? '') === 'order') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/><path d="m12 7 .8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>';
+                                                    else if (($award['award_type'] ?? '') === 'honorary_title') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 0-2-2h1z" transform="translate(1 0)"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>';
+                                                    else if (($award['award_type'] ?? '') === 'certificate') $type_icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>';
                                                     echo $type_icon;
                                                     ?>
                                                 <?php endif; ?>
@@ -3792,8 +3802,8 @@ $awards_stats = getAwardsStats();
                             </div>
                             <div class="item-actions">
                                 <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline btn-sm">Просмотр</a>
-                                <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm">💼 +Стаж</a>
-                                <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm">🏅 +Награда</a>
+                                <a href="?action=add_work_experience_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-work btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg> +Стаж</a>
+                                <a href="?action=award_citizen_form&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-award btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5 6 2h12l-2.5 7.5"/><path d="m12 12 .9 1.9 2.1.3-1.5 1.5.3 2.1-1.8-1-1.8 1 .3-2.1L9 14.2l2.1-.3z"/></svg> +Награда</a>
                             </div>
                         </div>
                         <?php endforeach; ?>
@@ -3809,7 +3819,7 @@ $awards_stats = getAwardsStats();
             if ($citizen): 
             ?>
             <div class="form-container">
-                <div class="form-title">✏️ Редактирование гражданина</div>
+                <div class="form-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактирование гражданина</div>
                 <form action="?action=edit_citizen" method="post">
                     <input type="hidden" name="id" value="<?php echo $citizen['id']; ?>">
                     <div class="form-group">
@@ -3846,14 +3856,14 @@ $awards_stats = getAwardsStats();
                         <small style="color: #64748b;">Пример: +37 (00) 000-00-0. Вводите только цифры, форматирование автоматическое</small>
                     </div>
                     <button type="submit" class="btn-submit">Сохранить изменения</button>
-                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline" style="margin-left: 12px;">↩️ Отмена</a>
+                    <a href="?action=view_citizen&citizen_id=<?php echo $citizen['id']; ?>" class="btn btn-outline" style="margin-left: 12px;">↩ Отмена</a>
                 </form>
             </div>
             <?php endif; ?>
         <?php endif; ?>
 
         <?php if (isset($message)): ?>
-            <div class="alert alert-success"><?php echo $message; ?></div>
+            <div class="alert alert-success"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo preg_match('/не найден|Неверный|ошибк|Ошибка|отказ|нельзя|недостаточно|некоррект/i', $message) ? '<path d="M18 6 6 18"/><path d="M6 6l12 12"/>' : '<path d="M20 6 9 17l-5-5"/>'; ?></svg><?php echo $message; ?></div>
         <?php endif; ?>
 
         <div class="footer">
