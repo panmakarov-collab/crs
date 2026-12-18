@@ -547,7 +547,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $developer_id = !empty($_POST['developer_id']) ? sanitizeInput($_POST['developer_id']) : null;
         
         $property_id = registerProperty($type, $kind, $name, $owner_id, $owner_type, $city, $street, $house, $litera, $area, $price_per_m2, $district, $build_date, $developer_id);
-        $message = "✅ Объект недвижимости успешно зарегистрирован. ID: <strong>$property_id</strong>";
+        $message = "Объект недвижимости успешно зарегистрирован. ID: <strong>$property_id</strong>";
         $message_type = 'success';
     }
     elseif ($action === 'edit_property') {
@@ -569,22 +569,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'developer_id'=> !empty($_POST['developer_id']) ? sanitizeInput($_POST['developer_id']) : null
         ];
         if (editProperty($id, $data)) {
-            $message = "✅ Данные объекта ID <strong>$id</strong> успешно обновлены.";
+            $message = "Данные объекта ID <strong>$id</strong> успешно обновлены.";
             $message_type = 'success';
         } else {
-            $message = "❌ Объект с ID <strong>$id</strong> не найден.";
+            $message = "Объект с ID <strong>$id</strong> не найден.";
             $message_type = 'error';
         }
     }
     elseif ($action === 'delete_property') {
         $id = sanitizeInput($_POST['id'] ?? '');
         if (deleteProperty($id)) {
-            $message = "✅ Объект недвижимости ID <strong>$id</strong> удалён.";
+            $message = "Объект недвижимости ID <strong>$id</strong> удалён.";
             $message_type = 'success';
             header("Location: ?action=list_properties");
             exit;
         } else {
-            $message = "❌ Объект с ID <strong>$id</strong> не найден.";
+            $message = "Объект с ID <strong>$id</strong> не найден.";
             $message_type = 'error';
         }
     }
@@ -600,6 +600,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
+        /* Inline SVG icons (Feather-style) */
+        .ico {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            flex-shrink: 0;
+            opacity: 0.9;
+        }
+        h1 .ico, h2 .ico, h3 .ico { opacity: 0.75; margin-right: 4px; }
+        button .ico, a .ico { opacity: 0.85; }
+        .stat-icon .ico { width: 32px; height: 32px; }
+        .logo-icon .ico { width: 22px; height: 22px; }
+
         * {
             margin: 0;
             padding: 0;
@@ -1386,7 +1400,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="header">
         <div class="container header-content">
             <div class="logo-area">
-                <div class="logo-icon">🏠</div>
+                <div class="logo-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                 <div class="logo-text">Properties <span>· Реестр недвижимости</span></div>
             </div>
             <div class="nav-links">
@@ -1401,7 +1415,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="container">
         <?php if (!empty($message)): ?>
-            <div class="alert alert-<?php echo $message_type; ?>"><?php echo $message; ?></div>
+            <div class="alert alert-<?php echo $message_type; ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $message_type === "error" ? '<path d="M18 6 6 18"/><path d="M6 6l12 12"/>' : '<path d="M20 6 9 17l-5-5"/>'; ?></svg><?php echo $message; ?></div>
         <?php endif; ?>
 
         <?php if ($action === 'list_properties' || (!$action && !isset($_GET['property_id']))): 
@@ -1436,12 +1450,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div class="section-header">
                 <h2 class="section-title">Зарегистрированные объекты недвижимости</h2>
-                <a href="?action=register_property" class="btn btn-primary">➕ Регистрация нового</a>
+                <a href="?action=register_property" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Регистрация нового</a>
             </div>
 
             <?php if (empty($properties)): ?>
                 <div style="text-align: center; padding: 60px; background: white; border-radius: 24px; border: 1px solid #e9edf2;">
-                    <div style="font-size: 48px; margin-bottom: 16px;">🏠</div>
+                    <div style="margin-bottom: 16px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                     <h3 style="margin-bottom: 8px;">Нет зарегистрированных объектов</h3>
                     <p style="color: #64748b; margin-bottom: 24px;">Начните с регистрации первого объекта недвижимости</p>
                     <a href="?action=register_property" class="btn btn-primary">Зарегистрировать</a>
@@ -1454,13 +1468,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="property-icon">
                                     <?php
                                     $icons = [
-                                        'Уаңджат маеток' => '🏛️',
-                                        'Сұкромны маеток' => '🏡',
-                                        'Лагбөнат маеток' => '🏭',
-                                        'Маеток БалФ:ё' => '🏢',
-                                        'Чұжденски маеток' => '🌐'
+                                        'Уаңджат маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+                                        'Сұкромны маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+                                        'Лагбөнат маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 21V10l5 3.5V10l5 3.5V10l5 3.5V21"/><path d="M4 10V4h3v6"/></svg>',
+                                        'Маеток БалФ:ё' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg>',
+                                        'Чұжденски маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>'
                                     ];
-                                    echo $icons[$p['type']] ?? '🏠';
+                                    echo $icons[$p['type']] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
                                     ?>
                                 </div>
                                 <div class="property-main">
@@ -1486,20 +1500,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                 $icon = '';
                                                 if ($p['owner_type'] === 'state') {
                                                     $badge_class = 'state';
-                                                    $icon = '🏛️ ';
+                                                    $icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> ';
                                                 } elseif ($p['owner_type'] === 'citizen') {
                                                     $badge_class = 'citizen';
-                                                    $icon = '👤 ';
+                                                    $icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> ';
                                                 } elseif ($p['owner_type'] === 'legal_entity') {
                                                     $badge_class = 'legal_entity';
-                                                    $icon = '🏢 ';
+                                                    $icon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> ';
                                                 }
                                                 echo '<span class="owner-badge ' . $badge_class . '">' . $icon . htmlspecialchars($owner_name) . '</span>';
                                             } else {
-                                                echo '<span class="owner-badge no-owner">❌ Владелец не найден</span>';
+                                                echo '<span class="owner-badge no-owner"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Владелец не найден</span>';
                                             }
                                         } else {
-                                            echo '<span class="owner-badge no-owner">❌ Нет владельца</span>';
+                                            echo '<span class="owner-badge no-owner"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Нет владельца</span>';
                                         }
                                         ?>
                                     </span>
@@ -1508,7 +1522,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="info-row">
                                     <span class="info-label">Застройщик</span>
                                     <span class="info-value">
-                                        <span class="developer-badge">🏗️ <?php echo htmlspecialchars($p['developer_name']); ?></span>
+                                        <span class="developer-badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> <?php echo htmlspecialchars($p['developer_name']); ?></span>
                                     </span>
                                 </div>
                                 <?php endif; ?>
@@ -1516,7 +1530,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <?php echo number_format($p['total_cost'] ?? 0, 0, '', ' '); ?> чякө
                                 </div>
                                 <div class="info-row">
-                                    <span class="info-label">📍 Адрес</span>
+                                    <span class="info-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Адрес</span>
                                     <span class="info-value">
                                         <?php 
                                         $address_parts = [];
@@ -1529,15 +1543,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     </span>
                                 </div>
                                 <div class="info-row">
-                                    <span class="info-label">🗺️ Округ</span>
+                                    <span class="info-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg> Округ</span>
                                     <span class="info-value"><?php echo getDistrictName($p['district'] ?? ''); ?></span>
                                 </div>
                             </div>
                             <div class="card-footer">
                                 <div class="action-buttons">
-                                    <a href="?action=view_property&property_id=<?php echo $p['id']; ?>" class="btn btn-outline btn-sm">👁️</a>
-                                    <a href="?action=edit_property&property_id=<?php echo $p['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
-                                    <button onclick="showDeleteModal('<?php echo $p['id']; ?>', '<?php echo htmlspecialchars($p['name'] ?? 'Без названия'); ?>')" class="btn btn-outline btn-sm">🗑️</button>
+                                    <a href="?action=view_property&property_id=<?php echo $p['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <a href="?action=edit_property&property_id=<?php echo $p['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+                                    <button onclick="showDeleteModal('<?php echo $p['id']; ?>', '<?php echo htmlspecialchars($p['name'] ?? 'Без названия'); ?>')" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                 </div>
                             </div>
                         </div>
@@ -1560,13 +1574,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="property-view-icon">
                         <?php
                         $icons = [
-                            'Уаңджат маеток' => '🏛️',
-                            'Сұкромны маеток' => '🏡',
-                            'Лагбөнат маеток' => '🏭',
-                            'Маеток БалФ:ё' => '🏢',
-                            'Чұжденски маеток' => '🌐'
+                            'Уаңджат маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+                            'Сұкромны маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+                            'Лагбөнат маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 21V10l5 3.5V10l5 3.5V10l5 3.5V21"/><path d="M4 10V4h3v6"/></svg>',
+                            'Маеток БалФ:ё' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg>',
+                            'Чұжденски маеток' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>'
                         ];
-                        echo $icons[$property['type']] ?? '🏠';
+                        echo $icons[$property['type']] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
                         ?>
                     </div>
                     <div class="property-view-title">
@@ -1594,7 +1608,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Основная информация -->
                 <div class="property-view-section">
-                    <h2>📋 Основная информация</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Основная информация</h2>
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-item-label">Наименование</span>
@@ -1627,7 +1641,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Адрес -->
                 <div class="property-view-section">
-                    <h2>📍 Адрес</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Адрес</h2>
                     <div class="address-display">
                         <?php 
                         $address_parts = [];
@@ -1642,19 +1656,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Владелец -->
                 <div class="property-view-section">
-                    <h2>👤 Владелец</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Владелец</h2>
                     <?php if ($stats['owner_details']): ?>
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-item-label">Тип владельца</span>
                             <span class="info-item-value">
                                 <span class="owner-badge <?php echo $stats['owner_details']['type']; ?>">
-                                    <?php if ($stats['owner_details']['type'] === 'state'): ?>
-                                        🏛️ Государство
-                                    <?php elseif ($stats['owner_details']['type'] === 'citizen'): ?>
-                                        👤 Гражданин
-                                    <?php else: ?>
-                                        🏢 Юридическое лицо
+                                    <?php if ($stats['owner_details']['type'] === 'state'): ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Государство
+                                    <?php elseif ($stats['owner_details']['type'] === 'citizen'): ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Гражданин
+                                    <?php else: ?><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Юридическое лицо
                                     <?php endif; ?>
                                 </span>
                             </span>
@@ -1693,7 +1704,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Застройщик -->
                 <div class="property-view-section">
-                    <h2>🏗️ Застройщик</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> Застройщик</h2>
                     <?php if (!empty($stats['developer_name']) && !empty($stats['developer_id'])): ?>
                         <div class="developer-section">
                             <div class="info-grid">
@@ -1727,7 +1738,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <!-- Характеристики -->
                 <div class="property-view-section">
-                    <h2>📊 Характеристики</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="14" width="3" height="4"/></svg> Характеристики</h2>
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-item-label">Площадь</span>
@@ -1749,8 +1760,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- Действия -->
                 <div class="property-view-section" style="background: #f8fafc;">
                     <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                        <a href="?action=edit_property&property_id=<?php echo $property['id']; ?>" class="btn btn-primary">✏️ Редактировать</a>
-                        <button onclick="showDeleteModal('<?php echo $property['id']; ?>', '<?php echo htmlspecialchars($property['name'] ?? 'Без названия'); ?>')" class="btn btn-outline">🗑️ Удалить</button>
+                        <a href="?action=edit_property&property_id=<?php echo $property['id']; ?>" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактировать</a>
+                        <button onclick="showDeleteModal('<?php echo $property['id']; ?>', '<?php echo htmlspecialchars($property['name'] ?? 'Без названия'); ?>')" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Удалить</button>
                     </div>
                 </div>
             </div>
@@ -1822,7 +1833,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <!-- Секция для государства (автоматически заполняется) -->
                     <div id="stateField" class="form-group full-width" style="display: <?php echo ($property['owner_type']??'') === 'state' ? 'block' : 'none'; ?>;">
                         <div class="owner-info" style="background: #f8fafc; border-radius: 12px; padding: 16px; border-left: 3px solid #0d47a1;">
-                            <h4 style="margin-bottom: 8px; color: #0d47a1;">🏛️ Владелец: Государство</h4>
+                            <h4 style="margin-bottom: 8px; color: #0d47a1;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Владелец: Государство</h4>
                             <p style="color: #1e293b; font-size: 15px;"><strong>Совет министров Королевства Нэц</strong></p>
                             <input type="hidden" name="owner_id" value="GOV">
                         </div>
@@ -1914,7 +1925,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <!-- Поле для выбора застройщика -->
                     <div class="form-group full-width">
-                        <label class="form-label">🏗️ Застройщик</label>
+                        <label class="form-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> Застройщик</label>
                         <select name="developer_id" class="form-control">
                             <option value="">-- Не указан --</option>
                             <?php foreach ($legalEntities as $id => $name): ?>
@@ -1958,7 +1969,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <?php foreach ($results as $p): ?>
                                 <div class="property-card">
                                     <div class="card-header">
-                                        <div class="property-icon">🏠</div>
+                                        <div class="property-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                                         <div class="property-main">
                                             <h3><?php echo htmlspecialchars($p['name'] ?? 'Без названия'); ?></h3>
                                             <span class="property-id">ID: <?php echo $p['id']; ?></span>
@@ -1976,7 +1987,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         <div class="info-row">
                                             <span class="info-label">Застройщик</span>
                                             <span class="info-value">
-                                                <span class="developer-badge">🏗️ <?php echo htmlspecialchars($p['developer_name']); ?></span>
+                                                <span class="developer-badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> <?php echo htmlspecialchars($p['developer_name']); ?></span>
                                             </span>
                                         </div>
                                         <?php endif; ?>
@@ -2084,7 +2095,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if (!empty($report['by_developer'])): ?>
                 <div class="property-view-section">
-                    <h2>🏗️ Статистика по застройщикам</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> Статистика по застройщикам</h2>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
                         <?php foreach ($report['by_developer'] as $dev): ?>
                             <?php if ($dev['developer_id'] === 'Не указан') continue; ?>
@@ -2093,8 +2104,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <?php echo htmlspecialchars($dev['developer_name']); ?>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b;">
-                                    <span>📦 <?php echo $dev['count']; ?> объектов</span>
-                                    <span>📐 <?php echo number_format($dev['area'], 0, '', ' '); ?> м²</span>
+                                    <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg> <?php echo $dev['count']; ?> объектов</span>
+                                    <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 20 3l1 17z" transform="translate(-0.5 0.5) scale(0.95)"/><path d="M8 20v-3"/><path d="M12 20v-3"/><path d="M16 20v-3"/></svg> <?php echo number_format($dev['area'], 0, '', ' '); ?> м²</span>
                                 </div>
                                 <div style="margin-top: 4px; font-weight: 600; color: #1a4d8c;">
                                     <?php echo number_format($dev['value'], 0, '', ' '); ?> чякө
@@ -2112,7 +2123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php foreach ($report['filtered_properties'] as $p): ?>
                             <div class="property-card">
                                 <div class="card-header">
-                                    <div class="property-icon">🏠</div>
+                                    <div class="property-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
                                     <div class="property-main">
                                         <h3><?php echo htmlspecialchars($p['name'] ?? 'Без названия'); ?></h3>
                                         <span class="property-id">ID: <?php echo $p['id']; ?></span>
@@ -2131,7 +2142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="info-row">
                                         <span class="info-label">Застройщик</span>
                                         <span class="info-value">
-                                            <span class="developer-badge">🏗️ <?php echo htmlspecialchars($p['developer_name']); ?></span>
+                                            <span class="developer-badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V5a1 1 0 0 1 1-1h2v17"/><path d="M9 8h11l2 4h-9"/><path d="M18 12v3"/><path d="M16.5 17h3l-1.5 4z"/></svg> <?php echo htmlspecialchars($p['developer_name']); ?></span>
                                         </span>
                                     </div>
                                     <?php endif; ?>

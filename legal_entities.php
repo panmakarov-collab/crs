@@ -184,21 +184,21 @@ function renderLogo($entity, $size = 'medium') {
     
     // Иконка-заглушка в зависимости от типа организации
     $icons = [
-        'people' => '👥',
-        'estate' => '🏡',
-        'trade' => '🏪',
-        'state' => '🏛️',
-        'private' => '🏢',
-        'foreign' => '🌐',
-        'family' => '👪',
-        'small' => '📊',
-        'foreign_manage' => '🤝',
-        'political_party' => '🗳️',
-        'social_movement' => '🚩',
-        'trade_union' => '⚖️',
-        'union_people' => '🔗'
+        'people' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h2a5.5 5.5 0 0 1 5.5 5.5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.8a5.5 5.5 0 0 1 3 5v1.2"/></svg>',
+        'estate' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+        'trade' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v12h16V9"/><path d="M3 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 3 0" transform="scale(0.9) translate(1.2 0)"/><path d="M9 21v-6h6v6"/></svg>',
+        'state' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+        'private' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg>',
+        'foreign' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>',
+        'family' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 21v-1a5 5 0 0 1 5-5"/><path d="M11.5 21v-1a5 5 0 0 1 10 0v1"/></svg>',
+        'small' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="14" width="3" height="4"/></svg>',
+        'foreign_manage' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.1-4.1a2.1 2.1 0 0 0-3-3L12 15.5"/><path d="m8 14-2.5 2.5a2.1 2.1 0 0 0 3 3L11 17"/><path d="M18 11 14 7l-4 1-3.5-.5L3 10.5l4 4"/><path d="m10.5 8 5 5"/></svg>',
+        'political_party' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 3 8h18l-1 3.5V21H4z"/><path d="M4 11.5h16"/><path d="M9 8V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V8"/><path d="m8 14 2.5 2.5L16 11"/></svg>',
+        'social_movement' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+        'trade_union' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 21h8"/><path d="M4 7h16"/><path d="M6 7 3.5 13a3 3 0 0 0 5 0L6 7z"/><path d="M18 7l-2.5 6a3 3 0 0 0 5 0L18 7z"/><circle cx="12" cy="4" r="1.2"/></svg>',
+        'union_people' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
     ];
-    $icon = $icons[$entity['type']] ?? '🏢';
+    $icon = $icons[$entity['type']] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg>';
     
     return '<div style="width: ' . $px . '; height: ' . $px . '; background: linear-gradient(135deg, #f0f4fa, #e2e8f0); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: calc(' . $px . ' * 0.5);">' . $icon . '</div>';
 }
@@ -576,12 +576,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Обработка загрузки логотипа
         if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
             if (uploadLogo($entity_id, $_FILES['logo'])) {
-                $message = "✅ Юридическое лицо успешно зарегистрировано с ID: $entity_id. Логотип загружен.";
+                $message = "Юридическое лицо успешно зарегистрировано с ID: $entity_id. Логотип загружен.";
             } else {
-                $message = "✅ Юридическое лицо успешно зарегистрировано с ID: $entity_id. Не удалось загрузить логотип (неверный формат или размер).";
+                $message = "Юридическое лицо успешно зарегистрировано с ID: $entity_id. Не удалось загрузить логотип (неверный формат или размер).";
             }
         } else {
-            $message = "✅ Юридическое лицо успешно зарегистрировано с ID: $entity_id";
+            $message = "Юридическое лицо успешно зарегистрировано с ID: $entity_id";
         }
     }
     
@@ -643,33 +643,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Обработка загрузки нового логотипа
             if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
                 if (uploadLogo($id, $_FILES['logo'])) {
-                    $message = "✅ Данные обновлены. Логотип загружен.";
+                    $message = "Данные обновлены. Логотип загружен.";
                 } else {
-                    $message = "✅ Данные обновлены. Не удалось загрузить логотип (неверный формат или размер).";
+                    $message = "Данные обновлены. Не удалось загрузить логотип (неверный формат или размер).";
                 }
             } else {
-                $message = "✅ Данные юридического лица обновлены";
+                $message = "Данные юридического лица обновлены";
             }
         } else {
-            $error = "❌ Ошибка обновления";
+            $error = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Ошибка обновления";
         }
     }
     
     elseif ($action === 'delete') {
         $id = sanitizeInput($_POST['id']);
         if (deleteLegalEntity($id)) {
-            $message = "✅ Юридическое лицо удалено";
+            $message = "Юридическое лицо удалено";
         } else {
-            $error = "❌ Ошибка удаления";
+            $error = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Ошибка удаления";
         }
     }
     
     elseif ($action === 'delete_logo') {
         $id = sanitizeInput($_POST['entity_id']);
         if (deleteLogo($id)) {
-            $message = "✅ Логотип удален";
+            $message = "Логотип удален";
         } else {
-            $error = "❌ Ошибка удаления логотипа";
+            $error = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Ошибка удаления логотипа";
         }
     }
     
@@ -713,12 +713,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         if (validateOwnershipShares($shares)) {
             if (updateOwnershipShares($id, $shares)) {
-                $message = "✅ Структура собственности успешно обновлена";
+                $message = "Структура собственности успешно обновлена";
             } else {
-                $error = "❌ Ошибка при сохранении структуры собственности";
+                $error = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Ошибка при сохранении структуры собственности";
             }
         } else {
-            $error = "❌ Сумма долей должна составлять 100% (текущая сумма: " . array_sum(array_column($shares, 'share')) . "%)";
+            $error = "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg> Сумма долей должна составлять 100% (текущая сумма: " . array_sum(array_column($shares, 'share')) . "%)";
         }
     }
 }
@@ -754,10 +754,10 @@ $ownerTypeLabels = [
 ];
 
 $shareTypeLabels = [
-    'state' => '🏛️ Государство',
-    'regional_government' => '🏛️ Правительство региона',
-    'citizen' => '👤 Гражданин',
-    'legal' => '🏢 Юридическое лицо'
+    'state' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Государство',
+    'regional_government' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Правительство региона',
+    'citizen' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Гражданин',
+    'legal' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Юридическое лицо'
 ];
 
 // Функция для получения названия округа (из properties.php)
@@ -806,7 +806,7 @@ function renderOwnershipChart($shares) {
     
     foreach ($shares as $share) {
         $color = $colors[$share['type']] ?? '#94a3b8';
-        $icon = $share['type'] === 'state' ? '🏛️' : ($share['type'] === 'regional_government' ? '🏛️' : ($share['type'] === 'citizen' ? '👤' : '🏢'));
+        $icon = $share['type'] === 'state' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>' : ($share['type'] === 'regional_government' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>' : ($share['type'] === 'citizen' ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg>'));
         $html .= '<div style="display: flex; align-items: center; gap: 8px; background: #f8fafc; padding: 6px 12px; border-radius: 20px;">';
         $html .= '<div style="width: 12px; height: 12px; background: ' . $color . '; border-radius: 3px;"></div>';
         $html .= '<span style="font-size: 13px;">' . $icon . ' ' . htmlspecialchars($share['name']) . '</span>';
@@ -828,6 +828,20 @@ function renderOwnershipChart($shares) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
+        /* Inline SVG icons (Feather-style) */
+        .ico {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            flex-shrink: 0;
+            opacity: 0.9;
+        }
+        h1 .ico, h2 .ico, h3 .ico { opacity: 0.75; margin-right: 4px; }
+        button .ico, a .ico { opacity: 0.85; }
+        .stat-icon .ico { width: 32px; height: 32px; }
+        .logo-icon .ico { width: 22px; height: 22px; }
+
         * {
             margin: 0;
             padding: 0;
@@ -1759,7 +1773,7 @@ function renderOwnershipChart($shares) {
     <div class="header">
         <div class="container header-content">
             <div class="logo-area">
-                <div class="logo-icon">🏢</div>
+                <div class="logo-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg></div>
                 <div class="logo-text">Legal Entities <span>· Управление юрлицами</span></div>
             </div>
             <div class="nav-links">
@@ -1773,7 +1787,7 @@ function renderOwnershipChart($shares) {
 
     <div class="container">
         <?php if ($message): ?>
-            <div class="alert alert-success"><?php echo $message; ?></div>
+            <div class="alert alert-success"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo preg_match('/не найден|Неверный|ошибк|Ошибка|отказ|нельзя|недостаточно|некоррект/i', $message) ? '<path d="M18 6 6 18"/><path d="M6 6l12 12"/>' : '<path d="M20 6 9 17l-5-5"/>'; ?></svg><?php echo $message; ?></div>
         <?php endif; ?>
         <?php if ($error): ?>
             <div class="alert alert-error"><?php echo $error; ?></div>
@@ -1810,12 +1824,12 @@ function renderOwnershipChart($shares) {
 
             <div class="section-header">
                 <h2 class="section-title">Зарегистрированные юридические лица</h2>
-                <a href="?action=register" class="btn btn-primary">➕ Регистрация нового</a>
+                <a href="?action=register" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Регистрация нового</a>
             </div>
 
             <?php if (empty($entities)): ?>
                 <div style="text-align: center; padding: 60px; background: white; border-radius: 24px; border: 1px solid #e9edf2;">
-                    <div style="font-size: 48px; margin-bottom: 16px;">🏢</div>
+                    <div style="margin-bottom: 16px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg></div>
                     <h3 style="margin-bottom: 8px;">Нет зарегистрированных юрлиц</h3>
                     <p style="color: #64748b; margin-bottom: 24px;">Начните с регистрации первого юридического лица</p>
                     <a href="?action=register" class="btn btn-primary">Зарегистрировать</a>
@@ -1854,13 +1868,13 @@ function renderOwnershipChart($shares) {
                                         <span class="owner-badge <?php echo $entity['owner_type']; ?>">
                                             <?php 
                                             if ($entity['owner_type'] === 'state') {
-                                                echo "🏛️ Государство";
+                                                echo "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Государство";
                                             } elseif ($entity['owner_type'] === 'regional_government') {
-                                                echo "🏛️ Правительство региона";
+                                                echo "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Правительство региона";
                                             } elseif ($entity['owner_type'] === 'citizen') {
-                                                echo "👤 Гражданин";
+                                                echo "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Гражданин";
                                             } else {
-                                                echo "🏢 Юрлицо";
+                                                echo "<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Юрлицо";
                                             }
                                             ?>
                                         </span>
@@ -1877,9 +1891,9 @@ function renderOwnershipChart($shares) {
                                     <span><?php echo (!isset($entity['status']) || $entity['status'] === 'active') ? 'Активно' : 'Неактивно'; ?></span>
                                 </div>
                                 <div class="action-buttons">
-                                    <a href="?action=view&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm">👁️</a>
-                                    <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
-                                    <button onclick="showDeleteModal('<?php echo $entity['id']; ?>', '<?php echo html_entity_decode($entity['name']); ?>')" class="btn btn-outline btn-sm">🗑️</button>
+                                    <a href="?action=view&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+                                    <button onclick="showDeleteModal('<?php echo $entity['id']; ?>', '<?php echo html_entity_decode($entity['name']); ?>')" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                 </div>
                             </div>
                         </div>
@@ -1930,7 +1944,7 @@ function renderOwnershipChart($shares) {
 
                 <!-- Основная информация -->
                 <div class="entity-view-section">
-                    <h2>📋 Основная информация</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Основная информация</h2>
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-item-label">Полное наименование</span>
@@ -1968,7 +1982,7 @@ function renderOwnershipChart($shares) {
                                 <?php echo renderLogo($entity, 'xlarge'); ?>
                                 <?php if (getLogoPath($entity)): ?>
                                 <div style="margin-top: 8px;">
-                                    <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm">✏️ Сменить логотип</a>
+                                    <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Сменить логотип</a>
                                 </div>
                                 <?php endif; ?>
                             </span>
@@ -1978,7 +1992,7 @@ function renderOwnershipChart($shares) {
 
                 <!-- Деятельность -->
                 <div class="entity-view-section">
-                    <h2>📊 Деятельность</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="14" width="3" height="4"/></svg> Деятельность</h2>
                     <div class="info-item" style="margin-bottom: 16px;">
                         <span class="info-item-label">Виды деятельности</span>
                         <div class="activity-tags" style="margin-top: 8px;">
@@ -1999,7 +2013,7 @@ function renderOwnershipChart($shares) {
 
                 <!-- Владелец -->
                 <div class="entity-view-section">
-                    <h2>👤 Владелец</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Владелец</h2>
                     <?php if ($stats['owner_details']): ?>
                     <div class="info-grid">
                         <div class="info-item">
@@ -2007,10 +2021,10 @@ function renderOwnershipChart($shares) {
                             <span class="info-item-value">
                                 <span class="owner-badge <?php echo $stats['owner_details']['type']; ?>">
                                     <?php 
-                                    if ($stats['owner_details']['type'] === 'state') echo '🏛️ Государство';
-                                    elseif ($stats['owner_details']['type'] === 'regional_government') echo '🏛️ Правительство региона';
-                                    elseif ($stats['owner_details']['type'] === 'citizen') echo '👤 Гражданин';
-                                    else echo '🏢 Юридическое лицо';
+                                    if ($stats['owner_details']['type'] === 'state') echo '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Государство';
+                                    elseif ($stats['owner_details']['type'] === 'regional_government') echo '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Правительство региона';
+                                    elseif ($stats['owner_details']['type'] === 'citizen') echo '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg> Гражданин';
+                                    else echo '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Юридическое лицо';
                                     ?>
                                 </span>
                             </span>
@@ -2044,7 +2058,7 @@ function renderOwnershipChart($shares) {
                 
                 <!-- Структура собственности -->
                 <div class="entity-view-section">
-                    <h2>📊 Структура собственности</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="14" width="3" height="4"/></svg> Структура собственности</h2>
                     <div style="margin-bottom: 20px;">
                         <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">
                             Распределение долей владения между государством, гражданами и юридическими лицами
@@ -2053,13 +2067,13 @@ function renderOwnershipChart($shares) {
                     </div>
                     
                     <div style="margin-top: 24px; text-align: right;">
-                        <a href="?action=shares&id=<?php echo $entity['id']; ?>" class="btn btn-outline">✏️ Редактировать структуру собственности</a>
+                        <a href="?action=shares&id=<?php echo $entity['id']; ?>" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактировать структуру собственности</a>
                     </div>
                 </div>
 
                 <!-- Адрес -->
                 <div class="entity-view-section">
-                    <h2>📍 Адрес</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Адрес</h2>
                     <div class="info-item">
                         <span class="info-item-label">Юридический адрес</span>
                         <span class="info-item-value"><?php echo htmlspecialchars($entity['address']); ?></span>
@@ -2068,7 +2082,7 @@ function renderOwnershipChart($shares) {
 
                 <!-- Недвижимость -->
                 <div class="entity-view-section">
-                    <h2>🏠 Недвижимость в собственности</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg> Недвижимость в собственности</h2>
                     <?php if (!empty($stats['properties'])): ?>
                         <?php foreach ($stats['properties'] as $property): ?>
                         <div class="property-card">
@@ -2077,11 +2091,11 @@ function renderOwnershipChart($shares) {
                                 <span class="property-card-price"><?php echo number_format($property['total_cost'] ?? 0, 0, '', ' '); ?> чякө</span>
                             </div>
                             <div class="property-card-details">
-                                <span>📍 <?php echo htmlspecialchars($property['address'] ?? 'Адрес не указан'); ?></span>
-                                <span>📐 <?php echo $property['area'] ?? 0; ?> м²</span>
-                                <span>🏷️ <?php echo htmlspecialchars($property['type'] ?? 'Не указан'); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo htmlspecialchars($property['address'] ?? 'Адрес не указан'); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 20 3l1 17z" transform="translate(-0.5 0.5) scale(0.95)"/><path d="M8 20v-3"/><path d="M12 20v-3"/><path d="M16 20v-3"/></svg> <?php echo $property['area'] ?? 0; ?> м²</span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V5a2 2 0 0 1 2-2h7.5L21 11.5 12.5 20 3 12.5z" transform="scale(0.95) translate(0.8 0.8)"/><circle cx="8" cy="8" r="1.5"/></svg> <?php echo htmlspecialchars($property['type'] ?? 'Не указан'); ?></span>
                                 <?php if (!empty($property['district'])): ?>
-                                <span>🗺️ <?php echo getDistrictName($property['district']); ?></span>
+                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg> <?php echo getDistrictName($property['district']); ?></span>
                                 <?php endif; ?>
                             </div>
                             <div style="margin-top: 12px; text-align: right;">
@@ -2111,7 +2125,7 @@ function renderOwnershipChart($shares) {
                 <!-- Дочерние компании -->
                 <?php if (!empty($stats['child_entities'])): ?>
                 <div class="entity-view-section">
-                    <h2>🏢 Дочерние компании</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12"/><path d="M9 7h2"/><path d="M9 11h2"/><path d="M9 15h2"/></svg> Дочерние компании</h2>
                     <?php foreach ($stats['child_entities'] as $child): ?>
                     <div class="property-card">
                         <div class="property-card-header">
@@ -2120,7 +2134,7 @@ function renderOwnershipChart($shares) {
                         </div>
                         <div class="property-card-details">
                             <span>ID: <?php echo $child['id']; ?></span>
-                            <span>📍 <?php echo htmlspecialchars($child['address']); ?></span>
+                            <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> <?php echo htmlspecialchars($child['address']); ?></span>
                         </div>
                         <div style="margin-top: 12px; text-align: right;">
                             <a href="?action=view&id=<?php echo $child['id']; ?>" class="btn btn-outline btn-sm">Перейти</a>
@@ -2133,8 +2147,8 @@ function renderOwnershipChart($shares) {
                 <!-- Действия -->
                 <div class="entity-view-section" style="background: #f8fafc;">
                     <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                        <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-primary">✏️ Редактировать</a>
-                        <button onclick="showDeleteModal('<?php echo $entity['id']; ?>', '<?php echo html_entity_decode($entity['name']); ?>')" class="btn btn-outline">🗑️ Удалить</button>
+                        <a href="?action=edit&id=<?php echo $entity['id']; ?>" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактировать</a>
+                        <button onclick="showDeleteModal('<?php echo $entity['id']; ?>', '<?php echo html_entity_decode($entity['name']); ?>')" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Удалить</button>
                     </div>
                 </div>
             </div>
@@ -2167,17 +2181,17 @@ function renderOwnershipChart($shares) {
                             <div class="share-entry" data-index="0">
                                 <div class="share-entry-header">
                                     <span class="share-entry-title">Доля #1</span>
-                                    <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)" style="display: none;">✕</button>
+                                    <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)" style="display: none;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                                 </div>
                                 <div class="form-grid" style="margin-bottom: 0;">
                                     <div class="form-group">
                                         <label class="form-label">Тип владельца</label>
                                         <select name="share_type[]" class="form-control" onchange="toggleShareIdField(this)">
                                             <option value="">-- Выберите --</option>
-                                            <option value="state">🏛️ Государство</option>
-                                            <option value="regional_government">🏛️ Правительство региона</option>
-                                            <option value="citizen">👤 Гражданин</option>
-                                            <option value="legal">🏢 Юридическое лицо</option>
+                                            <option value="state"> Государство</option>
+                                            <option value="regional_government"> Правительство региона</option>
+                                            <option value="citizen"> Гражданин</option>
+                                            <option value="legal"> Юридическое лицо</option>
                                         </select>
                                     </div>
                                     <div class="form-group share-id-group" style="display: none;">
@@ -2201,17 +2215,17 @@ function renderOwnershipChart($shares) {
                             <div class="share-entry" data-index="<?php echo $index; ?>">
                                 <div class="share-entry-header">
                                     <span class="share-entry-title">Доля #<?php echo $index + 1; ?></span>
-                                    <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)">✕</button>
+                                    <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                                 </div>
                                 <div class="form-grid" style="margin-bottom: 0;">
                                     <div class="form-group">
                                         <label class="form-label">Тип владельца</label>
                                         <select name="share_type[]" class="form-control" onchange="toggleShareIdField(this)">
                                             <option value="">-- Выберите --</option>
-                                            <option value="state" <?php echo $share['type'] === 'state' ? 'selected' : ''; ?>>🏛️ Государство</option>
-                                            <option value="regional_government" <?php echo $share['type'] === 'regional_government' ? 'selected' : ''; ?>>🏛️ Правительство региона</option>
-                                            <option value="citizen" <?php echo $share['type'] === 'citizen' ? 'selected' : ''; ?>>👤 Гражданин</option>
-                                            <option value="legal" <?php echo $share['type'] === 'legal' ? 'selected' : ''; ?>>🏢 Юридическое лицо</option>
+                                            <option value="state" <?php echo $share['type'] === 'state' ? 'selected' : ''; ?>> Государство</option>
+                                            <option value="regional_government" <?php echo $share['type'] === 'regional_government' ? 'selected' : ''; ?>> Правительство региона</option>
+                                            <option value="citizen" <?php echo $share['type'] === 'citizen' ? 'selected' : ''; ?>> Гражданин</option>
+                                            <option value="legal" <?php echo $share['type'] === 'legal' ? 'selected' : ''; ?>> Юридическое лицо</option>
                                         </select>
                                     </div>
                                     <div class="form-group share-id-group" style="display: <?php echo ($share['type'] !== 'state' && $share['type'] !== 'regional_government' && !empty($share['id'])) ? 'block' : 'none'; ?>;">
@@ -2273,17 +2287,17 @@ function renderOwnershipChart($shares) {
                     newEntry.innerHTML = `
                         <div class="share-entry-header">
                             <span class="share-entry-title">Доля #${index + 1}</span>
-                            <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)">✕</button>
+                            <button type="button" class="btn-remove-share" onclick="removeShareEntry(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                         </div>
                         <div class="form-grid" style="margin-bottom: 0;">
                             <div class="form-group">
                                 <label class="form-label">Тип владельца</label>
                                 <select name="share_type[]" class="form-control" onchange="toggleShareIdField(this)">
                                     <option value="">-- Выберите --</option>
-                                    <option value="state">🏛️ Государство</option>
-                                    <option value="regional_government">🏛️ Правительство региона</option>
-                                    <option value="citizen">👤 Гражданин</option>
-                                    <option value="legal">🏢 Юридическое лицо</option>
+                                    <option value="state"> Государство</option>
+                                    <option value="regional_government"> Правительство региона</option>
+                                    <option value="citizen"> Гражданин</option>
+                                    <option value="legal"> Юридическое лицо</option>
                                 </select>
                             </div>
                             <div class="form-group share-id-group" style="display: none;">
@@ -2436,10 +2450,10 @@ function renderOwnershipChart($shares) {
                     const warningDiv = document.getElementById('shareTotalWarning');
                     if (Math.abs(total - 100) < 0.01) {
                         warningDiv.className = 'share-summary valid';
-                        warningDiv.innerHTML = '✅ Сумма долей: ' + total + '% (корректно)';
+                        warningDiv.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Сумма долей: ' + total + '% (корректно)';
                     } else {
                         warningDiv.className = 'share-summary invalid';
-                        warningDiv.innerHTML = '⚠️ Сумма долей: ' + total + '% (должно быть 100%)';
+                        warningDiv.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Сумма долей: ' + total + '% (должно быть 100%)';
                     }
                 }
                 
@@ -2521,7 +2535,7 @@ function renderOwnershipChart($shares) {
                         <!-- Секция для государства (автоматически заполняется) -->
                         <div id="stateSection" class="owner-section full-width">
                             <div class="owner-info">
-                                <h4 style="margin-bottom: 8px; color: #0d47a1;">🏛️ Владелец: Государство</h4>
+                                <h4 style="margin-bottom: 8px; color: #0d47a1;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Владелец: Государство</h4>
                                 <p style="color: #1e293b; font-size: 15px;"><strong>Совет министров Королевства Нэц</strong></p>
                                 <p style="color: #64748b; font-size: 13px;">Это значение устанавливается автоматически и не может быть изменено</p>
                                 <input type="hidden" name="state_owner" value="Совет министров Королевства Нэц">
@@ -2550,7 +2564,7 @@ function renderOwnershipChart($shares) {
                                     <?php endforeach; ?>
                                 </select>
                                 <?php if (empty($citizens)): ?>
-                                    <p style="color: #dc2626; font-size: 13px; margin-top: 5px;">⚠️ В системе нет зарегистрированных граждан</p>
+                                    <p style="color: #dc2626; font-size: 13px; margin-top: 5px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> В системе нет зарегистрированных граждан</p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -2568,7 +2582,7 @@ function renderOwnershipChart($shares) {
                                     <?php endforeach; ?>
                                 </select>
                                 <?php if (empty($legal_entities_ref)): ?>
-                                    <p style="color: #dc2626; font-size: 13px; margin-top: 5px;">⚠️ В системе нет зарегистрированных юридических лиц</p>
+                                    <p style="color: #dc2626; font-size: 13px; margin-top: 5px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.6 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> В системе нет зарегистрированных юридических лиц</p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -2652,7 +2666,7 @@ function renderOwnershipChart($shares) {
                         <!-- Секция для государства (автоматически заполняется) -->
                         <div id="editStateSection" class="owner-section full-width <?php echo $entity['owner_type'] == 'state' ? 'active' : ''; ?>">
                             <div class="owner-info">
-                                <h4 style="margin-bottom: 8px; color: #0d47a1;">🏛️ Владелец: Государство</h4>
+                                <h4 style="margin-bottom: 8px; color: #0d47a1;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg> Владелец: Государство</h4>
                                 <p style="color: #1e293b; font-size: 15px;"><strong>Совет министров Королевства Нэц</strong></p>
                                 <input type="hidden" name="state_owner" value="Совет министров Королевства Нэц">
                             </div>
@@ -2728,7 +2742,7 @@ function renderOwnershipChart($shares) {
                                 </div>
                                 <?php if (getLogoPath($entity)): ?>
                                 <div class="logo-actions">
-                                    <button type="button" onclick="confirmDeleteLogo('<?php echo $entity['id']; ?>')" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #dc2626;">🗑️ Удалить логотип</button>
+                                    <button type="button" onclick="confirmDeleteLogo('<?php echo $entity['id']; ?>')" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #dc2626;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Удалить логотип</button>
                                 </div>
                                 <?php endif; ?>
                             </div>

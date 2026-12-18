@@ -385,12 +385,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $settlement_id = registerSettlement($name, $former_name, $statuses, $coat_of_arms_file, $founding_date, $country, $region, $special_codes);
         if ($settlement_id) {
-            $message = "✅ Населённый пункт успешно зарегистрирован с ID: $settlement_id";
+            $message = "Населённый пункт успешно зарегистрирован с ID: $settlement_id";
             $message_type = 'success';
             header("Location: ?action=view_settlement&settlement_id=" . urlencode($settlement_id));
             exit;
         } else {
-            $message = "❌ Ошибка при регистрации населённого пункта.";
+            $message = "Ошибка при регистрации населённого пункта.";
             $message_type = 'error';
         }
     } elseif ($action === 'edit_settlement') {
@@ -427,23 +427,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $coat_of_arms_file = $_FILES['coat_of_arms'] ?? ['error' => UPLOAD_ERR_NO_FILE];
         if (editSettlement($id, $data, $coat_of_arms_file)) {
-            $message = "✅ Данные населённого пункта с ID $id успешно обновлены.";
+            $message = "Данные населённого пункта с ID $id успешно обновлены.";
             $message_type = 'success';
             header("Location: ?action=view_settlement&settlement_id=" . urlencode($id));
             exit;
         } else {
-            $message = "❌ Ошибка при редактировании. Населённый пункт с ID $id не найден.";
+            $message = "Ошибка при редактировании. Населённый пункт с ID $id не найден.";
             $message_type = 'error';
         }
     } elseif ($action === 'delete_settlement') {
         $id = sanitizeInput($_POST['settlement_id']);
         if (deleteSettlement($id)) {
-            $message = "✅ Населённый пункт с ID $id успешно удалён.";
+            $message = "Населённый пункт с ID $id успешно удалён.";
             $message_type = 'success';
             header("Location: ?action=list_settlements");
             exit;
         } else {
-            $message = "❌ Ошибка при удалении. Населённый пункт с ID $id не найден.";
+            $message = "Ошибка при удалении. Населённый пункт с ID $id не найден.";
             $message_type = 'error';
         }
     }
@@ -465,6 +465,20 @@ $stats = getSettlementStats();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
+        /* Inline SVG icons (Feather-style) */
+        .ico {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            flex-shrink: 0;
+            opacity: 0.9;
+        }
+        h1 .ico, h2 .ico, h3 .ico { opacity: 0.75; margin-right: 4px; }
+        button .ico, a .ico { opacity: 0.85; }
+        .stat-icon .ico { width: 32px; height: 32px; }
+        .logo-icon .ico { width: 22px; height: 22px; }
+
         * {
             margin: 0;
             padding: 0;
@@ -1374,7 +1388,7 @@ $stats = getSettlementStats();
     <div class="header">
         <div class="container header-content">
             <div class="logo-area">
-                <div class="logo-icon">🏘️</div>
+                <div class="logo-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg></div>
                 <div class="logo-text">Settlements <span>· Реестр населённых пунктов</span></div>
             </div>
             <div class="nav-links">
@@ -1388,7 +1402,7 @@ $stats = getSettlementStats();
 
     <div class="container">
         <?php if (!empty($message)): ?>
-            <div class="alert alert-<?php echo $message_type; ?>"><?php echo $message; ?></div>
+            <div class="alert alert-<?php echo $message_type; ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $message_type === "error" ? '<path d="M18 6 6 18"/><path d="M6 6l12 12"/>' : '<path d="M20 6 9 17l-5-5"/>'; ?></svg><?php echo $message; ?></div>
         <?php endif; ?>
 
         <?php if ($action === 'list'): ?>
@@ -1408,12 +1422,12 @@ $stats = getSettlementStats();
 
             <div class="section-header">
                 <h2 class="section-title">Зарегистрированные населённые пункты</h2>
-                <a href="?action=register_settlement" class="btn btn-primary">➕ Регистрация нового</a>
+                <a href="?action=register_settlement" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Регистрация нового</a>
             </div>
 
             <?php if (empty($settlements)): ?>
                 <div style="text-align: center; padding: 60px; background: white; border-radius: 24px; border: 1px solid #e9edf2;">
-                    <div style="font-size: 48px; margin-bottom: 16px;">🏘️</div>
+                    <div style="margin-bottom: 16px; color: #94a3b8;"><svg class="ico" style="width: 48px; height: 48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg></div>
                     <h3 style="margin-bottom: 8px;">Нет зарегистрированных населённых пунктов</h3>
                     <p style="color: #64748b; margin-bottom: 24px;">Начните с регистрации первого населённого пункта</p>
                     <a href="?action=register_settlement" class="btn btn-primary">Зарегистрировать</a>
@@ -1437,12 +1451,12 @@ $stats = getSettlementStats();
                         
                         // Определяем иконку для статуса
                         $status_icons = [
-                            'city' => '🏛️',
-                            'posad' => '🏡',
-                            'settlement' => '🏘️',
-                            'village' => '🏠'
+                            'city' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+                            'posad' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+                            'settlement' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>',
+                            'village' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>'
                         ];
-                        $status_icon = $status_icons[$current_status] ?? '🏘️';
+                        $status_icon = $status_icons[$current_status] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>';
                         
                         // Получаем статистику недвижимости
                         $properties = getPropertiesBySettlement($s['id']);
@@ -1491,13 +1505,13 @@ $stats = getSettlementStats();
                                 <!-- Статистика недвижимости -->
                                 <div class="property-stats">
                                     <div class="property-stat-item">
-                                        <span>🏠</span>
+                                        <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
                                         <strong><?php echo $properties_count; ?></strong>
                                         <span>объектов</span>
                                     </div>
                                     <?php if ($properties_value > 0): ?>
                                     <div class="property-stat-item">
-                                        <span>💰</span>
+                                        <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.7-.9-1.6-1.3-2.6-1.3-1.6 0-2.7.9-2.7 2.1 0 2.9 5.8 1.5 5.8 4.6 0 1.4-1.3 2.4-3.1 2.4-1.2 0-2.3-.5-3-1.5"/><path d="M12 5.5v13"/></svg></span>
                                         <strong><?php echo formatPrice($properties_value); ?></strong>
                                         <span>чякө</span>
                                     </div>
@@ -1506,9 +1520,9 @@ $stats = getSettlementStats();
                             </div>
                             <div class="card-footer">
                                 <div class="action-buttons">
-                                    <a href="?action=view_settlement&settlement_id=<?php echo $s['id']; ?>" class="btn btn-outline btn-sm">👁️</a>
-                                    <a href="?action=edit_settlement&settlement_id=<?php echo $s['id']; ?>" class="btn btn-outline btn-sm">✏️</a>
-                                    <button onclick="showDeleteModal('<?php echo $s['id']; ?>', '<?php echo htmlspecialchars($s['name']); ?>')" class="btn btn-outline btn-sm">🗑️</button>
+                                    <a href="?action=view_settlement&settlement_id=<?php echo $s['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                                    <a href="?action=edit_settlement&settlement_id=<?php echo $s['id']; ?>" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+                                    <button onclick="showDeleteModal('<?php echo $s['id']; ?>', '<?php echo htmlspecialchars($s['name']); ?>')" class="btn btn-outline btn-sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
                                 </div>
                             </div>
                         </div>
@@ -1523,12 +1537,12 @@ $stats = getSettlementStats();
                 
                 // Определяем иконку для статуса
                 $status_icons = [
-                    'city' => '🏛️',
-                    'posad' => '🏡',
-                    'settlement' => '🏘️',
-                    'village' => '🏠'
+                    'city' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+                    'posad' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+                    'settlement' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>',
+                    'village' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>'
                 ];
-                $status_icon = $status_icons[$stats['current_status']] ?? '🏘️';
+                $status_icon = $status_icons[$stats['current_status']] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>';
         ?>
             <div class="back-button">
                 <a href="?action=list" class="btn btn-outline">← Назад к списку</a>
@@ -1574,7 +1588,7 @@ $stats = getSettlementStats();
 
                 <!-- Основная информация -->
                 <div class="settlement-view-section">
-                    <h2>📋 Основная информация</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 11.5h6"/><path d="M9 15.5h6"/></svg> Основная информация</h2>
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-item-label">Наименование</span>
@@ -1602,7 +1616,7 @@ $stats = getSettlementStats();
                 <!-- Герб -->
                 <?php if (!empty($settlement['coat_of_arms']) && file_exists($coatsOfArmsDirectory . '/' . $settlement['coat_of_arms'])): ?>
                 <div class="settlement-view-section">
-                    <h2>🎨 Герб</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 0-18c4.97 0 9 3.58 9 8 0 2.5-2 3.5-4 3.5h-1.5a2 2 0 0 0-1.5 3.3c.4.5.5 1.7-2 3.2z" transform="translate(0 0)"/><circle cx="7.5" cy="10.5" r=".5"/><circle cx="10.5" cy="7" r=".5"/><circle cx="14.5" cy="7.5" r=".5"/></svg> Герб</h2>
                     <div class="coat-of-arms-display">
                         <img src="<?php echo htmlspecialchars($coatsOfArmsDirectory . '/' . $settlement['coat_of_arms']); ?>" alt="Герб <?php echo htmlspecialchars($settlement['name']); ?>">
                     </div>
@@ -1612,7 +1626,7 @@ $stats = getSettlementStats();
                 <!-- История статусов -->
                 <?php if (!empty($stats['status_history'])): ?>
                 <div class="settlement-view-section">
-                    <h2>📅 История статусов</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg> История статусов</h2>
                     <div class="status-timeline">
                         <?php foreach ($stats['status_history'] as $status): ?>
                         <div class="timeline-item">
@@ -1633,7 +1647,7 @@ $stats = getSettlementStats();
                 <!-- Специальные коды -->
                 <?php if (!empty($settlement['special_codes'])): ?>
                 <div class="settlement-view-section">
-                    <h2>🔑 Специальные коды</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="M17 6l2.5 2.5"/><path d="M14.5 8.5 17 11"/></svg> Специальные коды</h2>
                     <div class="special-codes-list">
                         <?php foreach ($settlement['special_codes'] as $name => $value): ?>
                         <div class="code-item">
@@ -1648,7 +1662,7 @@ $stats = getSettlementStats();
                 <!-- Недвижимость в населенном пункте -->
                 <?php if (!empty($stats['properties'])): ?>
                 <div class="settlement-view-section">
-                    <h2>🏠 Недвижимость в населенном пункте</h2>
+                    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg> Недвижимость в населенном пункте</h2>
                     <div style="margin-bottom: 16px;">
                         <span class="status-badge" style="background: #1a4d8c; color: white;">Всего: <?php echo $stats['properties_count']; ?> объектов</span>
                         <span class="status-badge" style="background: #10b981; color: white;">Общая стоимость: <?php echo formatPrice($stats['properties_total_value']); ?> чякө</span>
@@ -1678,8 +1692,8 @@ $stats = getSettlementStats();
                 <!-- Действия -->
                 <div class="settlement-view-section" style="background: #f8fafc;">
                     <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                        <a href="?action=edit_settlement&settlement_id=<?php echo $settlement['id']; ?>" class="btn btn-primary">✏️ Редактировать</a>
-                        <button onclick="showDeleteModal('<?php echo $settlement['id']; ?>', '<?php echo htmlspecialchars($settlement['name']); ?>')" class="btn btn-outline">🗑️ Удалить</button>
+                        <a href="?action=edit_settlement&settlement_id=<?php echo $settlement['id']; ?>" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Редактировать</a>
+                        <button onclick="showDeleteModal('<?php echo $settlement['id']; ?>', '<?php echo htmlspecialchars($settlement['name']); ?>')" class="btn btn-outline"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Удалить</button>
                     </div>
                 </div>
             </div>
@@ -1712,7 +1726,7 @@ $stats = getSettlementStats();
                                     <?php endforeach; ?>
                                 </select>
                                 <input type="date" name="status_dates[]" class="form-control" placeholder="Дата назначения">
-                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                             </div>
                         </div>
                         <button type="button" class="add-btn" onclick="addStatus()">
@@ -1792,7 +1806,7 @@ $stats = getSettlementStats();
                                     <?php endforeach; ?>
                                 </select>
                                 <input type="date" name="status_dates[]" class="form-control" value="<?php echo htmlspecialchars($s['status_date']); ?>">
-                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                             </div>
                             <?php endforeach; ?>
                         </div>
@@ -1840,7 +1854,7 @@ $stats = getSettlementStats();
                             <div class="special-code-group">
                                 <input type="text" name="special_codes_names[]" class="form-control" placeholder="Название кода" value="<?php echo htmlspecialchars($name); ?>">
                                 <input type="text" name="special_codes_values[]" class="form-control" placeholder="Значение кода" value="<?php echo htmlspecialchars($value); ?>">
-                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
                             </div>
                             <?php endforeach; ?>
                         </div>
@@ -1925,12 +1939,12 @@ $stats = getSettlementStats();
                                 $status_name = $current_status ? ($statusTranslations[$current_status] ?? $current_status) : 'Не указан';
                                 $status_class = $current_status ?? '';
                                 $status_icons = [
-                                    'city' => '🏛️',
-                                    'posad' => '🏡',
-                                    'settlement' => '🏘️',
-                                    'village' => '🏠'
+                                    'city' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-8"/><path d="M9.5 21v-8"/><path d="M14.5 21v-8"/><path d="M19 21v-8"/><path d="M3 13h18"/><path d="M4 13 12 4l8 9"/></svg>',
+                                    'posad' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/><path d="M17 9V5h3v4"/></svg>',
+                                    'settlement' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>',
+                                    'village' => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>'
                                 ];
-                                $status_icon = $status_icons[$current_status] ?? '🏘️';
+                                $status_icon = $status_icons[$current_status] ?? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21v-8l5-4 5 4v8"/><path d="M14 21v-6h5l1.5 1.5"/><path d="M14 21v-6"/></svg>';
                                 
                                 $properties = getPropertiesBySettlement($s['id']);
                                 $properties_count = count($properties);
@@ -1964,13 +1978,13 @@ $stats = getSettlementStats();
                                         </div>
                                         <div class="property-stats">
                                             <div class="property-stat-item">
-                                                <span>🏠</span>
+                                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
                                                 <strong><?php echo $properties_count; ?></strong>
                                                 <span>объектов</span>
                                             </div>
                                             <?php if ($properties_value > 0): ?>
                                             <div class="property-stat-item">
-                                                <span>💰</span>
+                                                <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.7-.9-1.6-1.3-2.6-1.3-1.6 0-2.7.9-2.7 2.1 0 2.9 5.8 1.5 5.8 4.6 0 1.4-1.3 2.4-3.1 2.4-1.2 0-2.3-.5-3-1.5"/><path d="M12 5.5v13"/></svg></span>
                                                 <strong><?php echo formatPrice($properties_value); ?></strong>
                                                 <span>чякө</span>
                                             </div>
@@ -2038,7 +2052,7 @@ $stats = getSettlementStats();
                     <?php endforeach; ?>
                 </select>
                 <input type="date" name="status_dates[]" class="form-control" placeholder="Дата назначения">
-                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
             `;
             container.appendChild(div);
         }
@@ -2050,7 +2064,7 @@ $stats = getSettlementStats();
             div.innerHTML = `
                 <input type="text" name="special_codes_names[]" class="form-control" placeholder="Название кода">
                 <input type="text" name="special_codes_values[]" class="form-control" placeholder="Значение кода">
-                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg></button>
             `;
             container.appendChild(div);
         }
